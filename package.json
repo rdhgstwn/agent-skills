@@ -1,0 +1,49 @@
+{
+  "name": "@rdhgstwn/agent-skills",
+  "version": "1.1.0",
+  "description": "Zero-dependency CLI & curated collection of 7 modular SKILL.md playbooks and verification scripts for AI coding agents.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ridho Gustiawan <rdhgstwnn18@gmail.com> (https://rdhgstwn.vercel.app)",
+  "homepage": "https://github.com/rdhgstwn/agent-skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rdhgstwn/agent-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rdhgstwn/agent-skills/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "gemini-cli",
+    "nextjs",
+    "laravel",
+    "flutter",
+    "qgis",
+    "gis"
+  ],
+  "bin": {
+    "rdhgstwn-skills": "./bin/cli.mjs",
+    "agent-skills": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
