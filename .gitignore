@@ -1,0 +1,26 @@
+# Python bytecode & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Node / JS tooling
+node_modules/
+npm-debug.log*
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+
+# Environment & local agent state
+.env
+.env.*
+!.env.example
+.agents/
+tmp/
