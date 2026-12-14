@@ -1,9 +1,9 @@
 # Agent Skills (`rdhgstwn/agent-skills`)
 
 <p>
-  <img src="https://img.shields.io/badge/Skills-7_Modular_Playbooks-18181B?style=flat" alt="7 Modular Playbooks" />
-  <img src="https://img.shields.io/badge/Compatible-Antigravity_%7C_Claude_Code_%7C_Cursor_%7C_Gemini_CLI-18181B?style=flat" alt="Compatible Agents" />
-  <img src="https://img.shields.io/badge/License-MIT-18181B?style=flat" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Skills-7_Modular_Playbooks-1D4ED8?style=flat" alt="7 Modular Playbooks" />
+  <img src="https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Cursor_%7C_Gemini_CLI-334155?style=flat" alt="Compatible Agents" />
+  <img src="https://img.shields.io/badge/License-MIT-047857?style=flat" alt="MIT License" />
 </p>
 
 A curated collection of modular `SKILL.md` playbooks, reference contracts, and deterministic verification scripts for AI coding agents. Designed around **progressive disclosure** — keeping initial prompt metadata lightweight while loading deep references and scripts strictly on demand.
