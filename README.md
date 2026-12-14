@@ -2,7 +2,9 @@
 
 <p>
   <img src="https://img.shields.io/badge/Skills-7_Modular_Playbooks-1D4ED8?style=flat" alt="7 Modular Playbooks" />
+  <img src="https://img.shields.io/badge/Package-%40rdhgstwn%2Fagent--skills-047857?style=flat" alt="GitHub Package" />
   <img src="https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Cursor_%7C_Gemini_CLI-334155?style=flat" alt="Compatible Agents" />
+  <a href="https://github.com/rdhgstwn/agent-skills/actions/workflows/ci.yml"><img src="https://github.com/rdhgstwn/agent-skills/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/License-MIT-047857?style=flat" alt="MIT License" />
 </p>
 
@@ -42,7 +44,23 @@ Install a single skill directly:
 npx skills add rdhgstwn/agent-skills --skill qgis-gis-workflow
 ```
 
-### Option 2 — Clone & Symlink Manually (Antigravity / Claude Code / Cursor / Gemini CLI)
+### Option 2 — Install via Bundled Zero-Dependency CLI (`@rdhgstwn/agent-skills`)
+
+Published automatically to [GitHub Packages](https://github.com/rdhgstwn/agent-skills/packages) on every release:
+
+```bash
+# List all 7 bundled skills
+npx --registry=https://npm.pkg.github.com @rdhgstwn/agent-skills list
+
+# Inspect scripts & references inside a skill
+npx --registry=https://npm.pkg.github.com @rdhgstwn/agent-skills info qgis-gis-workflow
+
+# Install a single skill (or --all) into ./.agents/skills
+npx --registry=https://npm.pkg.github.com @rdhgstwn/agent-skills install qgis-gis-workflow
+npx --registry=https://npm.pkg.github.com @rdhgstwn/agent-skills install --all --dir ./.agents/skills
+```
+
+### Option 3 — Clone & Symlink Manually (Antigravity / Claude Code / Cursor / Gemini CLI)
 
 ```bash
 git clone https://github.com/rdhgstwn/agent-skills.git ~/.agent-skills
@@ -70,7 +88,16 @@ ln -s ~/.agent-skills/skills/qgis-gis-workflow .agents/skills/qgis-gis-workflow
 
 ```text
 agent-skills/
+├── .github/workflows/
+│   ├── ci.yml
+│   └── publish-package.yml
+├── bin/
+│   └── cli.mjs
+├── test/
+│   └── cli.test.mjs
+├── CHANGELOG.md
 ├── LICENSE
+├── package.json
 ├── README.md
 └── skills/
     ├── document-writing-suite/
