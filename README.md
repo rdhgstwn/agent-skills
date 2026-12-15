@@ -1,7 +1,7 @@
 # Agent Skills (`rdhgstwn/agent-skills`)
 
 <p>
-  <img src="https://img.shields.io/badge/Skills-7_Modular_Playbooks-1D4ED8?style=flat" alt="7 Modular Playbooks" />
+  <img src="https://img.shields.io/badge/Skills-8_Modular_Playbooks-1D4ED8?style=flat" alt="8 Modular Playbooks" />
   <img src="https://img.shields.io/badge/Package-%40rdhgstwn%2Fagent--skills-047857?style=flat" alt="GitHub Package" />
   <img src="https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Cursor_%7C_Gemini_CLI-334155?style=flat" alt="Compatible Agents" />
   <a href="https://github.com/rdhgstwn/agent-skills/actions/workflows/ci.yml"><img src="https://github.com/rdhgstwn/agent-skills/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
@@ -19,6 +19,7 @@ Built and maintained by **[Ridho Gustiawan](https://rdhgstwn.vercel.app)** (`@rd
 | Skill | Domain | What It Covers | Included Scripts |
 | :--- | :--- | :--- | :--- |
 | **[fullstack-project-blueprint](./skills/fullstack-project-blueprint/SKILL.md)** | Web Full-Stack | 6-phase delivery workflow for Next.js (TS + Drizzle + Postgres) and Laravel + Inertia + Vue 3, multi-tenant isolation, 4-device UI, and 4-viewport QA | `audit-4viewports.mjs` |
+| **[web-design-archetypes](./skills/web-design-archetypes/SKILL.md)** | Web Layout Systems | 6 category-specific web architectures (Editorial Portfolio, Product Landing, Catalog Directory, Focused Workspace, Institutional Portal, Spatial Command) with distinct headers, footers, 95/5 non-neon palettes, font pairings, WCAG 2.2 AA & 4-device rules | — |
 | **[figcraft-design](./skills/figcraft-design/SKILL.md)** | UI/UX Design | Live visual canvas workflow with FigCraft MCP, design-token handoff to Tailwind CSS, PNG self-checks, and post-build `compare_design` QA | — |
 | **[web-deploy-ops](./skills/web-deploy-ops/SKILL.md)** | DevOps / Deploy | Production release SOP for Next.js and Laravel across Free/Hobby (Vercel/Cloudflare + Neon) and Self-Hosted VPS (Docker + Coolify/Dokploy + backups + rollback) | — |
 | **[mobile-app-blueprint](./skills/mobile-app-blueprint/SKILL.md)** | Mobile (Flutter) | 7-stage cross-platform Android & iOS playbook (Flutter + Riverpod/BLoC, Laravel Sanctum API, OWASP MASVS security, offline-first sync) | `audit_mobile_project.sh` |
@@ -106,7 +107,8 @@ agent-skills/
     ├── mobile-app-blueprint/
     ├── qgis-gis-workflow/
     ├── stop-slop-id/
-    └── web-deploy-ops/
+    ├── web-deploy-ops/
+    └── web-design-archetypes/
 ```
 
 ---

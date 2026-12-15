@@ -1,7 +1,7 @@
 {
   "name": "@rdhgstwn/agent-skills",
-  "version": "1.1.0",
-  "description": "Zero-dependency CLI & curated collection of 7 modular SKILL.md playbooks and verification scripts for AI coding agents.",
+  "version": "1.2.0",
+  "description": "Zero-dependency CLI & curated collection of 8 modular SKILL.md playbooks and verification scripts for AI coding agents.",
   "type": "module",
   "license": "MIT",
   "author": "Ridho Gustiawan <rdhgstwnn18@gmail.com> (https://rdhgstwn.vercel.app)",
@@ -33,6 +33,7 @@
   "files": [
     "bin/",
     "skills/",
+    "!skills/Training/**",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"

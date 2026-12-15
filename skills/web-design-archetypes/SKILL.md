@@ -1,0 +1,44 @@
+---
+name: web-design-archetypes
+description: >-
+  Category-specific web layout architectures, header/footer patterns, non-neon 95/5 color systems,
+  font pairings, restrained motion rules, and 4-device responsive contracts (Mobile, Tablet, Desktop,
+  Wide). Load before designing any new website or web app to prevent repetitive AI template layouts.
+---
+
+# Web Design Archetypes — Layout First, Zero Template Repetition
+
+Pilih **tepat 1 archetype** sebelum menulis CSS atau memilih komponen agar setiap proyek web memiliki **Header, Footer, Struktur Kolom, Tipografi, Palet Tegas Non-Neon, dan Ritme Animasi** yang sesuai tujuan situsnya — bukan menyalin layout proyek sebelumnya.
+
+> **Hukum Dasar (Wajib di Semua Archetype):**
+> 1. **Layout Sebelum Gaya Visual:** Kunci 6 elemen kerangka (*Top Utility Strip, Navigation, Page Header/Hero, Content Area, Sidebar, Footer*) terlebih dahulu.
+> 2. **Economy (Anti-Card-itis):** Gunakan elemen visual sesedikit mungkin. Pisahkan bagian dengan *whitespace* dan garis tipis (`border-t`), bukan kotak-di-dalam-kotak.
+> 3. **Disiplin Warna 95/5 (Nol Neon, Nol Pelangi):** 95% kanvas & teks netral tajam; warna tegas hanya untuk 1 aksen brand atau status operasional nyata.
+> 4. **Batas Kontras Teks Sekunder (WCAG 2.2 AA):** Teks sekunder wajib tegas terbaca (Light: tinta `#111113`, sekunder `#3A3A3F`, meta `#52525B`, ukuran label penting `≥ 12px`; Dark: `#F5F5F7`, `#D1D1D6`, `#A1A1AA`).
+> 5. **Responsive ≠ Mobile-Friendly:** Di HP (`390px`), jangan paksa 2 kolom sempit; perkecil hero media tetapi **perbesar target sentuh (`≥ 44px`)**, gunakan navigasi layar penuh/bottom bar, dan wajib `0px` horizontal overflow pada `390px`, `768px`, `1440px`, dan `1920px+`.
+
+---
+
+## Peta Pemilih Kategori (Progressive Disclosure)
+
+Baca **hanya 1 file referensi** yang sesuai kategori proyek aktif:
+
+| Archetype | Cocok Untuk | Kerangka Utama | Header & Footer | Referensi |
+| :--- | :--- | :--- | :--- | :--- |
+| **`editorial-portfolio`** | Personal branding, agensi, studi kasus | Borderless hairline + asimetris | Floating glass pill + footer editorial lapang | [archetypes-marketing-editorial.md](./references/archetypes-marketing-editorial.md) |
+| **`product-landing`** | Website SaaS, UMKM, produk klien | One-column + pita asimetris / Z-scan bergantian | Sticky solid-on-scroll (1 CTA) + footer 4 kolom | [archetypes-marketing-editorial.md](./references/archetypes-marketing-editorial.md) |
+| **`catalog-directory`** | E-commerce, direktori dataset, katalog | Filter rail kiri + grid katalog bersih | Sticky search-first header + footer fungsional | [archetypes-marketing-editorial.md](./references/archetypes-marketing-editorial.md) |
+| **`focused-workspace`** | Tool kerja, CAT, ITSM, dashboard internal | Flush topbar / sidebar tipis + split asimetris | Flush topbar garis bawah, **tanpa footer besar** | [archetypes-app-portal-gis.md](./references/archetypes-app-portal-gis.md) |
+| **`institutional-portal`** | Instansi pemerintah, JDIH, LMS/kampus | Top identity strip + 2-kolom dokumen/layanan | Top strip + nav terstruktur + footer 3 kolom resmi | [archetypes-app-portal-gis.md](./references/archetypes-app-portal-gis.md) |
+| **`spatial-command`** | WebGIS, MapLibre 3D, GEE Dashboard | Full-bleed `100dvh` + HUD + drawer inspektor | Floating compact HUD, **nol footer** | [archetypes-app-portal-gis.md](./references/archetypes-app-portal-gis.md) |
+
+- **Prinsip Kerangka, Mobile-Friendliness, WCAG 2.2 AA & Core Web Vitals (LCP/CLS/INP):** [layout-principles.md](./references/layout-principles.md)
+
+---
+
+## Checklist Keputusan Cepat Sebelum Coding (30 Detik)
+
+1. **Apa tugas utama pengunjung?** (*Membaca/eksplorasi*, *bekerja fokus*, *mencari dokumen resmi*, *bertransaksi*, atau *menganalisis peta*?) → Kunci 1 archetype dari tabel di atas.
+2. **Apakah layout ini berbeda dari proyek sebelumnya?** Pastikan Header, Footer, Font Pairing, dan Struktur Kolom tidak mengulang proyek lain yang berbeda kategori.
+3. **Berapa jumlah tombol primer solid per area pandang?** Maksimal **1** tombol primer solid dominan; aksi lain wajib outline atau text link.
+4. **Sudah uji 4 resolusi + keyboard?** Wajib lulus `390×844` (HP), `768×1024` (Tablet), `1440×900` (Desktop), `1920×1080` (Wide) dengan `scrollWidth - innerWidth === 0`, navigasi keyboard utuh, dan `prefers-reduced-motion` dihormati.
