@@ -54,6 +54,8 @@ Before delivering prose:
 - Kontras palsu ("Bukan sekadar X, melainkan Y")? Langsung tulis Y.
 - Kalimat pasif berantai ("dilakukan oleh sistem untuk memastikan...")? Tunjuk pelakunya dan buat aktif.
 - Microcopy UI kabur ("Proses", "Submit", "Invalid payload")? Pakai `Kata Kerja + Objek Spesifik` dan pesan error yang memberi solusi.
+- **Anti-Brosur di Dashboard & Aplikasi Kerja (WAJIB):** Dilarang menulis subjudul pamer/promosi di dalam aplikasi sendiri ("Pusat ...", "lengkap dengan ...", "secara otomatis ... agar ... fokus memperbaiki ...", "didukung basis data PostgreSQL lokal", "tersimpan permanen di ..."). Batasi deskripsi UI maksimal **10–12 kata faktual** yang langsung menyebut angka, cakupan, atau aksi. Contoh benar: `"TWK, TIU, TKP · 100 menit · PG 65 / 80 / 166."` bukan `"Urutan autentik TWK → TIU → TKP lengkap dengan timer mundur dan kalkulasi ambang batas otomatis."`
+- **Anti-Brosur di Dashboard & Aplikasi Kerja (WAJIB):** Dilarang menulis subjudul pamer/promosi di dalam aplikasi sendiri ("Pusat ...", "lengkap dengan ...", "secara otomatis ... agar ... fokus memperbaiki ...", "didukung basis data PostgreSQL lokal", "tersimpan permanen di ..."). Batasi deskripsi UI maksimal **10–12 kata faktual** yang langsung menyebut angka, cakupan, atau aksi. Contoh benar: `"TWK, TIU, TKP · 100 menit · PG 65 / 80 / 166."` bukan `"Urutan autentik TWK → TIU → TKP lengkap dengan timer mundur dan kalkulasi ambang batas otomatis."`
 
 ## Scoring
 
