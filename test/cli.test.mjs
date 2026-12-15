@@ -18,9 +18,9 @@ function runCli(args) {
   });
 }
 
-test("discovers all 7 bundled skills with valid SKILL.md frontmatter", () => {
+test("discovers all 8 bundled skills with valid SKILL.md frontmatter", () => {
   const skills = discoverSkills();
-  assert.equal(skills.length, 7);
+  assert.equal(skills.length, 8);
   for (const s of skills) {
     assert.ok(s.id.length > 0, "skill id must be non-empty");
     assert.ok(s.name.length > 0, `${s.id} must declare frontmatter name`);
@@ -28,12 +28,13 @@ test("discovers all 7 bundled skills with valid SKILL.md frontmatter", () => {
   }
 });
 
-test("CLI list prints all 7 skill identifiers", () => {
+test("CLI list prints all 8 skill identifiers", () => {
   const out = runCli(["list"]);
-  assert.match(out, /Available skills \(7\)/);
+  assert.match(out, /Available skills \(8\)/);
   assert.match(out, /fullstack-project-blueprint/);
   assert.match(out, /qgis-gis-workflow/);
   assert.match(out, /stop-slop-id/);
+  assert.match(out, /web-design-archetypes/);
 });
 
 test("CLI info prints details and scripts for qgis-gis-workflow", () => {
@@ -64,12 +65,12 @@ test("CLI install copies a single skill, guards overwrite, and allows --force", 
   }
 });
 
-test("CLI install --all installs all 7 skills", () => {
+test("CLI install --all installs all 8 skills", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rdhgstwn-skills-all-"));
   try {
     runCli(["install", "--all", "--dir", tmp]);
     const dirs = fs.readdirSync(tmp);
-    assert.equal(dirs.length, 7);
+    assert.equal(dirs.length, 8);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

@@ -24,3 +24,4 @@ Thumbs.db
 !.env.example
 .agents/
 tmp/
+skills/Training/
