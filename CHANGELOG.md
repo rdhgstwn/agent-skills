@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-16
+
+### Added
+- Expanded `web-design-archetypes` with 3 modular agency-grade craft references distilled from modern product design agency practices:
+  - `references/design-systems-and-tokens.md`: 8pt spacing scale, 12-column responsive grid, 3-layer design tokens, Atomic Design mapping, Major Third `1.25` typography scale, and dark-mode surface elevation rules (zero `#000` halation).
+  - `references/hero-conversion-and-ux.md`: 3-second above-the-fold hero rules, Dual-CTA headers, Fitts's Law CTA & form friction reduction, functional conversion footers, and agency case-study narrative arc.
+  - `references/dashboard-and-motion-craft.md`: Strategic/Analytical/Operational dashboard typologies, progressive disclosure, chart selection discipline, and purposeful microinteraction timing budgets (`100–450ms`, `prefers-reduced-motion`).
+
 ## [1.2.0] - 2026-12-15
 
 ### Added
@@ -26,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Included 8 automated verification and audit scripts across Next.js, Laravel, Flutter, QGIS/GEE, LaTeX/DOCX/XLSX, and EN/ID prose quality checks.
 - Added English README with official technology badges, installation guide, and repository overview.
 
+[1.3.0]: https://github.com/rdhgstwn/agent-skills/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/rdhgstwn/agent-skills/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/rdhgstwn/agent-skills/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/rdhgstwn/agent-skills/releases/tag/v1.0.0

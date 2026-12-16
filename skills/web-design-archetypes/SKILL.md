@@ -33,6 +33,9 @@ Baca **hanya 1 file referensi** yang sesuai kategori proyek aktif:
 | **`spatial-command`** | WebGIS, MapLibre 3D, GEE Dashboard | Full-bleed `100dvh` + HUD + drawer inspektor | Floating compact HUD, **nol footer** | [archetypes-app-portal-gis.md](./references/archetypes-app-portal-gis.md) |
 
 - **Prinsip Kerangka, Mobile-Friendliness, WCAG 2.2 AA & Core Web Vitals (LCP/CLS/INP):** [layout-principles.md](./references/layout-principles.md)
+- **8pt Spacing Grid, 12-Column Macro Grid, 3-Layer Tokens, Skala Tipografi & Sains Dark Mode:** [design-systems-and-tokens.md](./references/design-systems-and-tokens.md)
+- **Hero 3 Detik, Dual-CTA Header, Footer Konversi, Form UX & Anatomi Studi Kasus Agensi:** [hero-conversion-and-ux.md](./references/hero-conversion-and-ux.md)
+- **Tipologi Dashboard, Progressive Disclosure & Anggaran Animasi/Mikro-Interaksi:** [dashboard-and-motion-craft.md](./references/dashboard-and-motion-craft.md)
 
 ---
 
