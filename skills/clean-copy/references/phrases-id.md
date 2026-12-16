@@ -89,3 +89,17 @@ Aturan khusus untuk tombol, pesan error, empty state, dan notifikasi aplikasi:
    - Sebutkan konsekuensi nyatanya dan ulangi kata kerja aksi di tombol merah (*"Hapus Proyek"*, bukan *"Ya"*).
 5. **Konsistensi Sapaan (`Anda` vs `Kamu`):**
    - Pilih satu gaya sejak awal sesuai konteks produk (formal/korporat/pemerintah: `Anda`; produk konsumen/komunitas/edukasi kasual: `Kamu`) dan jangan mencampurnya di layar yang sama.
+
+---
+
+## 7. Ekonomi Teks UI (*Zero-Function* & *Anti-Echo*)
+
+Setiap kata di antarmuka kerja wajib membawa **informasi baru yang mendorong aksi**. Jika sebuah kalimat bisa dihapus tanpa mengurangi kejelasan pengguna, **hapus**.
+
+| Penyakit Teks UI | Contoh Buruk (Dilarang) | Perbaikan Bersih |
+| :--- | :--- | :--- |
+| **Subjudul tanpa fungsi** *(menjelaskan judul atau tombol yang sudah jelas)* | Judul `Bank Soal` + subjudul *"Telusuri bank soal, tambah soal satuan, atau impor paket JSON."* (padahal tepat di bawahnya ada search bar, `+ Tambah Soal`, dan `Import JSON`) | Cukup judul `Bank Soal` — langsung masuk ke toolbar aksi. |
+| **Eyebrow berulang (*Echo*)** | Sidebar sudah mencantumkan `KepmenPANRB 674/2026`, lalu *eyebrow* dan subjudul halaman mengulang nomor regulasi yang sama. | Tulis nomor regulasi cukup **1 kali** di satu tempat resmi; halaman fokus pada judul dan data. |
+| **Catatan mengulang baris di atasnya** | Baris tabel menulis `TKP · 45 soal (skala 1–5) · PG 166`, lalu catatan di bawahnya menulis *"Ambang batas TKP minimal 166 dari 45 soal berbobot 1–5."* | Tulis hanya fakta baru: *"Tanpa nilai minus untuk jawaban salah atau kosong."* |
+| **Tombol ganda duplikat navigasi** | Sidebar desktop sudah menampilkan `Materi` dan `Bank Soal`, lalu header halaman menambah tombol `Buka Materi` dan `Kelola Bank Soal`. | Hapus tombol duplikat; biarkan navigasi utama jadi satu sumber jalur. |
+| **Pamer infrastruktur di UI pengguna** | *"Tersimpan permanen di basis data PostgreSQL lokal dengan validasi skema ketat."* | Hapus, atau tulis seperlunya bila ada batasan format (*"Wajib 5 opsi A–E dan rujukan."*). |
