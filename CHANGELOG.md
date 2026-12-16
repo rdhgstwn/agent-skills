@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-17
+
+### Added
+- **Zero AI-Slop Visual Guardrails (`web-craft/SKILL.md` & `brand-identity-and-logo-to-web.md`):** Hard ban on decorative `<Sparkles />` (`✨`) icons, `40×40` pastel icon-box feature grids (replaced by functional Bento Mini-UI previews & typographic monogram codes), pale accent-on-pastel-accent button/badge washes (`bg-accent-soft text-accent`), and plain HTML-typed logo text next to bespoke vector marks (requires unified **Custom Vector SVG Wordmarks** with shared geometric cuts and optical kerning).
+- **Apple iOS Dark Mode & 3-Condition Frosted Liquid Glass (`design-systems-and-tokens.md` & `dashboard-and-motion-craft.md`):** Standardized neutral Space Obsidian (`#09090B`) + elevated iOS Graphite surfaces (`#1C1C1E` / `#2C2C2E`) instead of navy-purple dark themes, documented the 3 optical requirements for living frosted glass (translucent layered fill with `≥ 0.86` sticky Light navbar opacity, `inset 0 1px 0` top specular rim, and subtle ambient refraction backdrop), and upgraded motion curves to tactile spring `cubic-bezier(0.19, 1, 0.22, 1)`.
+- **Anti-Hand-Holding UI Banner Ban (`clean-copy/SKILL.md`):** Explicit ban on instructional banners or all-caps labels explaining how to click self-evident filter tabs or subtest chips.
+
 ## [2.1.0] - 2026-12-16
 
 ### Added

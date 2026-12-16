@@ -51,8 +51,17 @@ Susun komponen mengikuti hierarki **Atomic Design** agar 1:1 antara desain dan k
   - **Dominan (60–85%):** Kanvas bersih & ruang bernapas.
   - **Sekunder (10–30%):** Permukaan pendukung, garis pembatas tipis, teks sekunder tegas (`#3A3A3F` / `#52525B` di Light).
   - **Aksen (5–10%):** **1 warna aksi/brand tegas** + warna semantik hanya pada status nyata (nol neon, nol bintik pelangi dekoratif).
-- **Hukum Dark Mode (Bukan Sekadar Invert Warna):**
-  - **Hindari hitam murni `#000000`** untuk kanvas utama teks panjang (memicu efek *halation*/silau). Pakai space graphite gelap (`#0A0A0C` – `#121214`).
-  - **Hindari putih murni `#FFFFFF`** untuk teks panjang; gunakan off-white lembut (`#F5F5F7` / ~90% putih) dan sekunder `#D1D1D6`.
-  - **Elevasi lewat permukaan lebih terang (bukan bayangan):** Layer yang lebih tinggi (modal, dropdown, popover) menggunakan warna permukaan sedikit lebih terang (`#161618` → `#222226`) dengan border tipis `rgba(255,255,255,0.12)`.
-  - **Desaturasi warna aksen 10–20%** di Dark Mode agar tidak bergetar/menyilaukan mata.
+- **Hukum Dark Mode Standar Apple iOS / iPhone (Bukan Invert & Bukan Navy Gaming):**
+  - **Larang Dark Mode berona biru/ungu (`#0C1020` / `#131A30`)** yang terlihat norak seperti tema *gaming*. Gunakan kanvas netral **Space Obsidian (`#09090B` – `#0A0A0C`)** yang tenang sekaligus bebas efek *halation*.
+  - **Hindari putih murni `#FFFFFF`** untuk teks panjang; gunakan off-white lembut (`#F5F5F7`) dan sekunder `#D1D1D6` / meta `#98989F`.
+  - **Elevasi lewat permukaan kaca grafit iOS (`#1C1C1E` → `#2C2C2E`):** Layer yang lebih tinggi (kartu, dock, modal, popover) memakai permukaan grafit netral lebih terang (`rgba(28,28,30,0.78)` → `rgba(44,44,46,0.82)`) dengan *specular hairline* `1px solid rgba(255,255,255,0.12)` dan kilau atas `inset 0 1px 0 rgba(255,255,255,0.15)`.
+  - **Desaturasi warna aksen 10–20%** di Dark Mode (mis. `#3B82F6` menggantikan `#1D4ED8`) agar tidak bergetar di mata.
+
+---
+
+## 5. Sains Frosted / Liquid Glass yang "Menjiwai" (3 Syarat Optik)
+
+Efek *glassmorphism* gagal (terasa mati/datar) bila permukaan kartu 100% putih solid atau latar belakangnya kosong polos. Kaca wajib memenuhi **3 syarat optik**:
+1. **Permukaan Translusen Berlapis:** Gunakan gradien halus semi-transparan (`rgba(255,255,255,0.88) → 0.74` di Light; `rgba(34,34,37,0.84) → rgba(24,24,27,0.76)` di Dark) dengan `backdrop-filter: blur(20px–28px) saturate(170%–190%)`. Untuk sticky navbar di Light Mode, kunci opasitas **`≥ 0.86`** agar teks hitam konten yang digulir di bawahnya tidak membayang menembus logo.
+2. **Kilau Tepi Atas (*Top Specular Rim*) & Border Tegas:** Pasang `box-shadow: inset 0 1px 0 rgba(255,255,255,0.95)` (Light) / `rgba(255,255,255,0.15)` (Dark) ditambah border struktural tegas (`rgba(17,17,19,0.11–0.22)` di Light / `rgba(255,255,255,0.12–0.22)` di Dark).
+3. **Ambient Refraction Backdrop:** Berikan bias cahaya arsitektural sangat lembut di kanvas dasar (radial light mesh beropasitas `6%–8%` + *micro-grid* tipis `2%–3%`) agar lapisan kaca buram benar-benar membiaskan kedalaman optik saat digulir, serta gunakan `.glass-dock` (*segmented frosted bar* dengan *solid active pill*) untuk navigasi dan filter.

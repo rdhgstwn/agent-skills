@@ -40,10 +40,10 @@ Animasi **bukan hiasan** — setiap gerak harus menjalankan minimal 1 dari 3 fun
 
 | Jenis Interaksi | Durasi Ideal | Easing | Catatan |
 | :--- | :---: | :--- | :--- |
-| Hover, focus, tombol, toggle, tab | `100–160ms` | `ease-out` | Harus terasa instan dan responsif |
-| Dropdown, akordeon, tooltip | `160–220ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | Ringkas, tanpa efek memantul berlebihan |
-| Drawer, modal, transisi panel | `220–300ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | Menjaga kontinuitas spasial |
-| Editorial scroll reveal (landing/portofolio) | `300–450ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | Sekali masuk saja, jangan ulang tiap scroll naik-turun |
+| Hover, focus, tombol, toggle, tab pill | `140–220ms` | `cubic-bezier(0.19, 1, 0.22, 1)` | Pegas taktil tegas: angkat `-1.5px` s.d. `-3px`, tekan `scale(0.98)`, tegaskan *border* kaca |
+| Dropdown, akordeon, tooltip | `160–220ms` | `cubic-bezier(0.19, 1, 0.22, 1)` | Ringkas dan responsif tanpa pantulan lembek |
+| Drawer, modal, transisi panel | `220–300ms` | `cubic-bezier(0.19, 1, 0.22, 1)` | Menjaga kontinuitas spasial |
+| Editorial scroll reveal (landing/portofolio) | `380–520ms` | `cubic-bezier(0.19, 1, 0.22, 1)` | Sekali masuk disertai `scale(0.988 → 1)`, jangan ulang tiap scroll naik-turun |
 
 - **Wajib hormati aksesibilitas:** Selalu sediakan `@media (prefers-reduced-motion: reduce)` agar seluruh gerak berat otomatis turun menjadi fade sederhana atau transisi instan.
 - **Jangan animasikan properti pemicu layout reflow** (`width`, `height`, `top`, `left`); prioritaskan `transform` dan `opacity` demi skor **INP** dan **CLS** yang bersih.

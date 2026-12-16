@@ -15,8 +15,8 @@ Logo web modern harus dirancang sebagai **ekosistem adaptif** yang tetap tajam d
 | **Monogram / Symbol** | Avatar sosial, sidebar collapsed, app bar | Inisial atau geometri inti tunggal yang langsung dikenali tanpa teks. |
 | **Micro-Assets** | Favicon (`16×16`, `32×32`, SVG) & App Icon (`180×180`, `512×512`) | Ekstraksi bentuk paling sederhana dengan kontras tinggi; hindari garis tipis `< 1.5px` yang hilang saat diperkecil. |
 
-- **Geometri & Clear Space:** Bangun proporsi logo di atas grid matematis (lingkaran, rasio konsisten, sudut seragam). Kunci zona aman (*clear space*) minimal setara tinggi karakter inti (`1x`) di sekeliling logo — tidak boleh terpotong tepi navbar atau ditempeli badge lain.
-- **Varian Warna Wajib:** Sediakan 3 versi resmi: *Full-Color* (utama), *Monochrome Ink* (untuk latar terang/cetak), dan *Reversed Light* (untuk latar gelap). Di web, utamakan SVG bersih memakai `currentColor` agar otomatis adaptif terhadap tema terang/gelap.
+- **Geometri, Clear Space & Custom Vector Wordmark:** Bangun proporsi logo di atas grid matematis (lingkaran, rasio konsisten, sudut seragam). **Jangan menempelkan teks HTML font biasa** di sebelah simbol vektor geometris kustom — gambar **wordmark sebagai Path Vector SVG kustom** yang berbagi DNA geometri simbol (mis. sudut potong *bevel* 45° pada ujung batang `L`/`l`/`A`/`T` serta *optical kerning* rapat pada pasangan `AT` dan transisi kata) agar simbol + tulisan menyatu utuh. Kunci zona aman (*clear space*) minimal setara tinggi karakter inti (`1x`).
+- **Varian Warna Wajib:** Sediakan 3 versi resmi: *Full-Color* (utama), *Monochrome Ink* (untuk latar terang/cetak), dan *Reversed Light* (untuk latar gelap). Di web, utamakan SVG bersih memakai `currentColor` / kelas adaptif `dark:` agar otomatis tajam di Light Mode maupun iOS Dark Mode.
 
 ---
 
@@ -39,7 +39,7 @@ Logo web modern harus dirancang sebagai **ekosistem adaptif** yang tetap tajam d
   - *Presisi / Teknis / Institusional:* `2px–6px` (garis tegas, modern-editorial).
   - *Produk Digital / SaaS Modern:* `8px–12px` (seimbang, bersih, profesional).
   - *Consumer / Editorial Hangat:* `14px–20px` (ramah, organik, tetap terkendali).
-- **Disiplin Sistem Ikon:** Gunakan tepat **1 keluarga ikon** di seluruh aplikasi pada grid seragam (`24×24px`, padding `2px`, ketebalan garis konsisten `1.5px` atau `1.75px`, penyelarasan optik). Jangan mencampur ikon *outlined* tipis dengan ikon *filled* berat pada level hierarki yang sama.
+- **Disiplin Sistem Ikon & Larangan Kotak Ikon Pastel:** Gunakan tepat **1 keluarga ikon** fungsional pada kontrol UI (`24×24px`, garis konsisten `1.5px`–`1.75px`). **Dilarang keras** memakai `<Sparkles />` (`✨`) dekoratif atau menyusun grid kartu fitur/kategori dengan kotak pastel `40×40` berisi ikon garis generik (*AI-template cliché*) — ganti dengan **potongan Mini-UI nyata (Bento HUD)** atau **badge kode monogram tipografis tegas**.
 - **Product UI Framing, Ilustrasi, 3D & Fotografi:**
   - Untuk SaaS/aplikasi, **potongan UI produk nyata** (dengan crop fokus pada fitur inti, bukan screenshot penuh yang terlalu kecil) selalu mengalahkan stok foto generik.
   - Jika memakai ilustrasi vektor atau 3D ringan (SVG/Blender/Spline/WebGL), kunci satu palet selaras dengan brand, sediakan fallback gambar statis untuk perangkat lambat dan `prefers-reduced-motion`, serta jaga ukuran aset agar tidak merusak LCP.
