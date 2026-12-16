@@ -61,3 +61,7 @@ deploy/
    - Catat commit SHA / image tag terakhir yang sehat di `deploy/runbook.md`.
    - Di Vercel/Coolify/Dokploy, rollback cukup redeploy release/image sebelumnya (hindari migrasi DB yang langsung menghapus kolom sebelum rilis baru terbukti stabil).
 6. **Konfirmasi Pengguna:** Jangan pernah menjalankan deploy ke server production atau menghapus resource cloud tanpa konfirmasi eksplisit pengguna.
+7. **Localhost-First untuk Iterasi UI/UX (Tahan Commit, Push & Redeploy):**
+   - Untuk perombakan murni **tampilan UI, palet warna, tata letak, animasi, ikon/avatar, atau microcopy** yang langsung dapat ditinjau di `localhost`, **JANGAN langsung menjalankan `git commit`, `git push`, membuka PR, atau memicu redeploy cloud (Vercel/Coolify)**. Biarkan pengguna meninjau hasil live di `localhost` terlebih dahulu agar tidak membuang waktu menunggu antrean deploy.
+   - Saat server `next dev` pengguna sedang aktif (mis. di `:3000`), **jangan** menjalankan `next build` pada direktori yang sama karena akan menimpa `.next/` dan memutus sesi dev aktif — verifikasi memakai `tsc --noEmit`, `eslint`, `vitest`, serta audit visual `playwright-cli --browser=firefox` langsung ke URL `localhost` tersebut.
+   - Commit, push, dan deploy baru dijalankan setelah pengguna menyetujui hasil lokal atau bila perubahan menyangkut skema/data database cloud, variabel environment produksi, atau webhook/OAuth eksternal yang memang wajib diuji di URL produksi.

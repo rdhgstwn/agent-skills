@@ -47,21 +47,20 @@ Susun komponen mengikuti hierarki **Atomic Design** agar 1:1 antara desain dan k
 
 ## 4. Warna 60-30-10 / 95-5 & Sains Dark Mode
 
-- **Proporsi Warna:**
-  - **Dominan (60–85%):** Kanvas bersih & ruang bernapas.
-  - **Sekunder (10–30%):** Permukaan pendukung, garis pembatas tipis, teks sekunder tegas (`#3A3A3F` / `#52525B` di Light).
-  - **Aksen (5–10%):** **1 warna aksi/brand tegas** + warna semantik hanya pada status nyata (nol neon, nol bintik pelangi dekoratif).
-- **Hukum Dark Mode Standar Apple iOS / iPhone (Bukan Invert & Bukan Navy Gaming):**
-  - **Larang Dark Mode berona biru/ungu (`#0C1020` / `#131A30`)** yang terlihat norak seperti tema *gaming*. Gunakan kanvas netral **Space Obsidian (`#09090B` – `#0A0A0C`)** yang tenang sekaligus bebas efek *halation*.
-  - **Hindari putih murni `#FFFFFF`** untuk teks panjang; gunakan off-white lembut (`#F5F5F7`) dan sekunder `#D1D1D6` / meta `#98989F`.
-  - **Elevasi lewat permukaan kaca grafit iOS (`#1C1C1E` → `#2C2C2E`):** Layer yang lebih tinggi (kartu, dock, modal, popover) memakai permukaan grafit netral lebih terang (`rgba(28,28,30,0.78)` → `rgba(44,44,46,0.82)`) dengan *specular hairline* `1px solid rgba(255,255,255,0.12)` dan kilau atas `inset 0 1px 0 rgba(255,255,255,0.15)`.
-  - **Desaturasi warna aksen 10–20%** di Dark Mode (mis. `#3B82F6` menggantikan `#1D4ED8`) agar tidak bergetar di mata.
+- **Proporsi Warna & Harmoni Tonal (Anti-Nabrak Hitam vs Warna Brand):**
+  - **Dominan (60–85%):** Kanvas putih/terang bersih tanpa garis *grid* kertas milimeter di seluruh layar.
+  - **Sekunder (10–30%):** Tinta teks dan chip yang selaras secara tonal dengan aksen utama. Jika situs memiliki CTA primer berwarna (mis. Electric Cobalt `#2F54EB`), **jangan gunakan tinta `#000000` atau blok badge hitam pekat `#18181B`** karena dua bidang solid gelap akan saling bertabrakan; gunakan **Midnight Navy-Slate** (`#18203B` utama, `#3D4663` sekunder, `#5C6684` meta) dan **Cool-Slate Chip** (`#E7ECF7` + border `#D1DCF0` + teks `#18203B`), serta `.tab-active` putih bersih di dalam *segmented track*.
+  - **Aksen (5–10%):** **Hanya 1 elemen solid mencolok** (tombol CTA primer) + warna semantik hanya pada status nyata (nol neon, nol bintik pelangi).
+- **Hukum Dark Mode Seimbang (Bukan Biru-Ungu Gaming & Bukan Hitam-Putih Menyilaukan):**
+  - **Larang Dark Mode berona biru/ungu (`#0C1020` / `#131A30`)** sekaligus hindari menaruh blok pil putih terang (`#F5F5F7`) mencolok di atas hitam pekat `#000000`.
+  - Gunakan **Balanced Deep Charcoal-Slate** (`#0D1017` kanvas, `#151A24` permukaan kartu, `#1E2533` kontrol sekunder, `#222B3E` chip) dengan teks lembut `#EDF1FA` (utama), `#C2CBE0` (sekunder), dan `#8B96B0` (meta).
+  - **Desaturasi/terangkan aksen sedikit** di Dark Mode (mis. `#4C6EF5`) dengan border halus `rgba(194,203,224,0.11–0.21)` agar tetap tenang dan selaras dengan keluarga brand.
 
 ---
 
-## 5. Sains Frosted / Liquid Glass yang "Menjiwai" (3 Syarat Optik)
+## 5. Batas Pemakaian Frosted Glass (Hanya Panel Utama & Atmosfer, Bukan Tombol Kecil!)
 
-Efek *glassmorphism* gagal (terasa mati/datar) bila permukaan kartu 100% putih solid atau latar belakangnya kosong polos. Kaca wajib memenuhi **3 syarat optik**:
-1. **Permukaan Translusen Berlapis:** Gunakan gradien halus semi-transparan (`rgba(255,255,255,0.88) → 0.74` di Light; `rgba(34,34,37,0.84) → rgba(24,24,27,0.76)` di Dark) dengan `backdrop-filter: blur(20px–28px) saturate(170%–190%)`. Untuk sticky navbar di Light Mode, kunci opasitas **`≥ 0.86`** agar teks hitam konten yang digulir di bawahnya tidak membayang menembus logo.
-2. **Kilau Tepi Atas (*Top Specular Rim*) & Border Tegas:** Pasang `box-shadow: inset 0 1px 0 rgba(255,255,255,0.95)` (Light) / `rgba(255,255,255,0.15)` (Dark) ditambah border struktural tegas (`rgba(17,17,19,0.11–0.22)` di Light / `rgba(255,255,255,0.12–0.22)` di Dark).
-3. **Ambient Refraction Backdrop:** Berikan bias cahaya arsitektural sangat lembut di kanvas dasar (radial light mesh beropasitas `6%–8%` + *micro-grid* tipis `2%–3%`) agar lapisan kaca buram benar-benar membiaskan kedalaman optik saat digulir, serta gunakan `.glass-dock` (*segmented frosted bar* dengan *solid active pill*) untuk navigasi dan filter.
+*Glassmorphism* terlihat murahan/timbul kaku bila dipasang pada tombol kecil, chip, atau seluruh elemen mikro:
+1. **Batasi Hanya pada Bidang Struktural Utama:** Gunakan `backdrop-filter: blur(22px–26px) saturate(175%–185%)` **hanya** pada Sticky Topbar (`.glass-nav`), Panel Showcase Mengambang (`.surface-float`), dan Modal. Untuk sticky navbar di Light Mode, kunci opasitas **`≥ 0.94–0.95`** agar teks gelap yang lewat di bawahnya tidak pernah membayang menembus logo.
+2. **Tombol Sekunder & Chip Wajib Rata/Tenang (Menyatu):** Tombol sekunder memakai *flat hairline outline* (`bg-transparent border-border-strong hover:bg-surface-subtle`, tanpa *shadow* kaca), aksi sekunder di header (`Masuk`) cukup teks bersih tanpa kotak, dan container mikro memakai latar *recessed* tenang tanpa efek emboss.
+3. **Bias Cahaya Setempat (Tanpa Grid Kertas Milimeter):** Letakkan pendar *radial glow* dan *dot-matrix* halus hanya di belakang panel showcase utama — biarkan kanvas halaman selebihnya bersih bernapas.

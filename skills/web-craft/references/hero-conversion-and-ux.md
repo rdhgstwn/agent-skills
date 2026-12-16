@@ -17,10 +17,11 @@ Pengunjung menilai kredibilitas situs dalam **0,05–3 detik**. Area *above the 
 
 ## 2. Strategi Header, Dual-CTA & Footer
 
-- **Header Minimalis & Terprediksi:**
-  - Logo di kiri atas (kembali ke beranda), **maksimal 4–5 menu tingkat atas** di tengah/kiri, aksi di kanan atas.
-  - **Pola Dual-CTA (khusus SaaS/Produk):** 1 aksi sekunder ringan (mis. `Masuk` / `Lihat Demo` gaya teks/outline) + **1 CTA primer kontras tinggi** (mis. `Mulai Gratis` / `Hubungi Kami`).
-  - **Smart Sticky Header (opsional untuk halaman baca panjang):** Kunci di atas atau sembunyikan halus saat scroll ke bawah lalu munculkan seketika saat scroll ke atas agar tidak memakan ruang layar HP.
+- **Header Minimalis, Scroll-Spy & Framing Seksi Desktop:**
+  - Logo di kiri atas (kembali ke beranda), **maksimal 4–5 menu inline bersih** di tengah/kiri tanpa kandang kapsul bulat yang bertabrakan bentuk, aksi di kanan atas.
+  - **Pola Dual-CTA (khusus SaaS/Produk):** 1 aksi sekunder ringan (mis. `Masuk` berupa teks bersih tanpa kotak) + **1 CTA primer solid kontras tinggi** (mis. `Daftar Gratis`).
+  - **Framing Viewport Desktop untuk Anchor Menu (`#fitur`, `#cara-kerja`, `#faq`):** Beri setiap seksi target `scroll-mt-16 lg:min-h-[calc(100dvh-4rem)] lg:flex lg:flex-col lg:justify-center` disertai *scroll-spy* garis bawah `2px` aksen di navbar, sehingga saat menu diklik di layar desktop, seksi tersebut terbingkai utuh di tengah layar tanpa bocor ke seksi berikutnya.
+  - **Trust / Standards Strip Gaya Logo Bar Terbuka:** Tampilkan bar standar regulasi/klien tepat di bawah hero sebagai **deretan terbuka horizontal berisi emblem vektor monokrom + wordmark tegas** — tanpa kotak pembungkus luar, tanpa kalimat pengantar, dan tanpa pil tombol abu-abu.
 - **Footer sebagai Jaring Pengaman & Konversi Sekunder:**
   - Untuk situs publik/produk/instansi: kelompokkan tautan ke dalam 3–4 kolom logis (*Produk/Layanan*, *Sumber Daya/Dokumentasi*, *Instansi/Tentang*, *Legal/Privasi*), tambahkan sinyal kepercayaan (sertifikasi/kontak resmi), tautan *Kembali ke atas*, dan opsi micro-CTA penutup halus.
   - Untuk aplikasi kerja fokus & WebGIS layar penuh: **tiadakan footer besar**.

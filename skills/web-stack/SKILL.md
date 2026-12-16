@@ -101,4 +101,5 @@ Setiap fase menghasilkan artefak serah-terima yang jelas. Berhenti di **Review G
 - *Detail:* [verification-and-deploy.md](./references/verification-and-deploy.md).
 
 ### Fase 6 — Rilis & Operasional (`Peran Deploy`)
+- **Localhost-First UI Gate:** Jika perubahan hanya menyentuh UI/UX/copy yang bisa dicek langsung di `localhost`, **tahan `git commit`/`git push`/redeploy** sampai pengguna menyetujui hasil lokal (lihat Aturan #7 di `deploy-ops`).
 - **Review Gate #2:** Jalankan SOP di skill `deploy-ops` untuk menyiapkan jalur **Gratisan** (Vercel/Cloudflare + Neon) atau **VPS Production** (Docker + Coolify/Dokploy + SSL + backup Postgres + rollback).

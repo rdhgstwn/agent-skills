@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.1] - 2026-12-17
+
+### Added
+- **Localhost-First UI/UX Iteration Gate (`deploy-ops/SKILL.md` & `web-stack/SKILL.md`):** Holds `git commit`, `git push`, PR creation, and cloud redeploys during pure UI/UX/copy iterations so changes can be reviewed immediately on `localhost` without waiting for cloud builds or overwriting active `next dev` `.next/` directories.
+- **Tonal Palette Harmony, Glass Scope, Shape Consistency & Studio Avatar Discipline (`web-craft`):**
+  - Prevents clashing solid pitch-black badge blocks (`#18181B`) against chromatic brand CTAs (Cobalt/Emerald) by pairing tonal Midnight Navy-Slate ink (`#18203B`) with Cool-Slate chips (`#E7ECF7`) and balanced Deep Charcoal-Slate dark mode (`#0D1017` / `#151A24`).
+  - Scopes frosted glass strictly to structural planes (sticky header `≥ 0.94` Light opacity, floating showcases, modals) while keeping secondary buttons, header login links, and chips flat and unembossed (no graph-paper grid wallpaper across white canvases).
+  - Enforces uniform corner families (`12px / 8px / 6px` — forbidding oval `rounded-full` navbar capsules mixed with square-rounded cards), desktop viewport section framing (`lg:min-h-[calc(100dvh-4rem)]` + navbar scroll-spy), open monochrome emblem trust strips, and brand-harmonized squircle vector avatars.
+
 ## [2.2.0] - 2026-12-17
 
 ### Added
