@@ -36,12 +36,15 @@ Baca **hanya 1 file referensi** yang sesuai kategori proyek aktif:
 - **8pt Spacing Grid, 12-Column Macro Grid, 3-Layer Tokens, Skala Tipografi & Sains Dark Mode:** [design-systems-and-tokens.md](./references/design-systems-and-tokens.md)
 - **Hero 3 Detik, Dual-CTA Header, Footer Konversi, Form UX & Anatomi Studi Kasus Agensi:** [hero-conversion-and-ux.md](./references/hero-conversion-and-ux.md)
 - **Tipologi Dashboard, Progressive Disclosure & Anggaran Animasi/Mikro-Interaksi:** [dashboard-and-motion-craft.md](./references/dashboard-and-motion-craft.md)
+- **Sistem Logo Responsif, Brand Identity, Voice/Tone, Shape Language & Aset Identitas Web:** [brand-identity-and-logo-to-web.md](./references/brand-identity-and-logo-to-web.md)
+- **Katalog 8 Art Direction Lintas Industri, 5 Varian Hero & Protokol Anti-Pengulangan:** [art-direction-catalog.md](./references/art-direction-catalog.md)
+- **Alur Redesign 5 Fase, IA/Mega-Menu, Pricing/Onboarding/Checkout, Micro-States & Technical SEO:** [ux-architecture-flows-and-seo.md](./references/ux-architecture-flows-and-seo.md)
 
 ---
 
 ## Checklist Keputusan Cepat Sebelum Coding (30 Detik)
 
-1. **Apa tugas utama pengunjung?** (*Membaca/eksplorasi*, *bekerja fokus*, *mencari dokumen resmi*, *bertransaksi*, atau *menganalisis peta*?) → Kunci 1 archetype dari tabel di atas.
-2. **Apakah layout ini berbeda dari proyek sebelumnya?** Pastikan Header, Footer, Font Pairing, dan Struktur Kolom tidak mengulang proyek lain yang berbeda kategori.
-3. **Berapa jumlah tombol primer solid per area pandang?** Maksimal **1** tombol primer solid dominan; aksi lain wajib outline atau text link.
-4. **Sudah uji 4 resolusi + keyboard?** Wajib lulus `390×844` (HP), `768×1024` (Tablet), `1440×900` (Desktop), `1920×1080` (Wide) dengan `scrollWidth - innerWidth === 0`, navigasi keyboard utuh, dan `prefers-reduced-motion` dihormati.
+1. **Kunci 4 Koordinat Anti-Pengulangan:** Tetapkan `[Archetype] + [Art Direction] + [Hero Variant A–E] + [Shape Language & Media Treatment]` secara eksplisit (baca [art-direction-catalog.md](./references/art-direction-catalog.md)). Dilarang mengulang kombinasi yang sama pada dua proyek berbeda kategori.
+2. **Apa tugas utama pengunjung?** (*Membaca/eksplorasi*, *bekerja fokus*, *mencari dokumen resmi*, *bertransaksi*, atau *menganalisis peta*?) → Kunci 1 archetype dan susun IA berdasarkan tujuan pengguna, bukan struktur organisasi.
+3. **Berapa jumlah tombol primer solid per area pandang?** Maksimal **1** tombol primer solid dominan; aksi lain wajib outline atau text link. Pastikan seluruh state (*empty, loading skeleton, error, focus-visible*) ikut dirancang.
+4. **Sudah uji 4 resolusi + keyboard + identitas aset?** Wajib lulus `390×844` (HP), `768×1024` (Tablet), `1440×900` (Desktop), `1920×1080` (Wide) dengan `scrollWidth - innerWidth === 0`, navigasi keyboard utuh, `prefers-reduced-motion` dihormati, serta logo/favicon/OG metadata lengkap.
