@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.3] - 2026-12-17
+
+### Changed
+- **Formal SPOK Non-Jargon Legal & Security Copy (`clean-copy/SKILL.md`):** Calibrated Indonesian Privacy Policy, Terms of Service, and account security copy to require **formal, baku, Subjek–Predikat–Objek–Keterangan (SPOK) professional Bahasa Indonesia** (consistent `"Penyelenggara Layanan"` and `"Pengguna / Peserta"` subjects — banning casual slang like *"kamu"*, *"aku"*, *"warnet"*) while simultaneously banning raw IT/cryptography acronyms (`OAuth 2.0 PKCE`, `SHA-256`, `HttpOnly`).
+- **1:1 Brand-Vector PDF Transcripts, Split-Panel Auth, & Mobile 3-Step Podium (`web-craft/SKILL.md`):**
+  - Requires server-generated `pdf-lib` certificates/score sheets to draw exact 1:1 brand SVG vector paths (`drawSvgPath`), measure word-boundary text wrapping via `font.widthOfTextAtSize` (forbidding fixed character `.slice()`), use institutional transcript tables without AI-coaching paragraphs, and visually verify rendered PNG previews.
+  - Requires `/login` portals to use a structured split-panel shell (keeping primary sign-in CTA above the fold on mobile via `order-1 lg:order-2`) and requires Top-3 championship podiums to remain side-by-side 3-step physical columns (`grid-cols-3 items-end`: `#2 · #1 · #3`) on mobile (`375px+`) as well as desktop, followed directly by `#4..N`.
+
 ## [2.2.2] - 2026-12-17
 
 ### Added
