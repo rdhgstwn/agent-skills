@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.2] - 2026-12-17
+
+### Added
+- **Full-Screen Workspace vs Marketing Container Split, Matte CTA & Topbar Accessibility (`web-craft/SKILL.md`):**
+  - Separates wide marketing containers (`1360px–1400px` with full-bleed header/footer) from authenticated application workspaces & exam studios (**100% Full-Screen Fluid Desktop** with 1:1 edge-aligned Topbar and **zero marketing footer** inside workspace routes; footers appear strictly on `/`, `/ketentuan`, `/privasi`).
+  - Mandates **Solid Matte Primary CTAs** (eliminating convex gradients, `inset 1px white` glass lip highlights, and neon drop-shadow glows), compact **Avatar Dropdown Popovers** (eliminating truncated `@username...` navbar clutter), **8-Feature Topbar Accessibility Popovers** (`Alt+A`, zero floating bottom-corner widgets covering mobile controls), and **Server-Generated Vector A4 PDFs** (`pdf-lib`) over `window.print()`.
+- **Plain-Language Legal/Privacy Copy & Anti-Caption Rule (`clean-copy/SKILL.md`):** Bans redundant helper captions under self-evident form inputs/cards, prevents triple-duplication between leaderboard podiums and tables, and requires everyday human language (zero raw protocol/crypto jargon like `OAuth 2.0 PKCE` or `SHA-256`) on user-facing Privacy & Terms pages.
+
 ## [2.2.1] - 2026-12-17
 
 ### Added
