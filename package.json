@@ -1,6 +1,6 @@
 {
   "name": "@rdhgstwn/agent-skills",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Zero-dependency CLI & curated collection of 12 compact, modular SKILL.md playbooks across Web, 3D, Mobile, GIS, Python, Database, Security, Deploy, Docs, and Copy.",
   "type": "module",
   "license": "MIT",
