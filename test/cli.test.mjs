@@ -11,6 +11,21 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const CLI = path.join(ROOT, "bin", "cli.mjs");
 
+const EXPECTED_SKILLS = [
+  "app-security",
+  "clean-copy",
+  "db-core",
+  "deploy-ops",
+  "doc-studio",
+  "figcraft",
+  "gis-spatial",
+  "mobile-flutter",
+  "python-ops",
+  "web-3d",
+  "web-craft",
+  "web-stack",
+];
+
 function runCli(args) {
   return execFileSync(process.execPath, [CLI, ...args], {
     encoding: "utf8",
@@ -18,59 +33,69 @@ function runCli(args) {
   });
 }
 
-test("discovers all 8 bundled skills with valid SKILL.md frontmatter", () => {
+test("discovers all 12 compact bundled skills with matching frontmatter names", () => {
   const skills = discoverSkills();
-  assert.equal(skills.length, 8);
+  assert.deepEqual(
+    skills.map((s) => s.id),
+    EXPECTED_SKILLS
+  );
   for (const s of skills) {
-    assert.ok(s.id.length > 0, "skill id must be non-empty");
-    assert.ok(s.name.length > 0, `${s.id} must declare frontmatter name`);
+    assert.equal(s.name, s.id, `${s.id} frontmatter name must match folder id`);
     assert.ok(s.description.length > 20, `${s.id} must declare a meaningful description`);
   }
 });
 
-test("CLI list prints all 8 skill identifiers", () => {
+test("CLI list prints all 12 compact skill identifiers", () => {
   const out = runCli(["list"]);
-  assert.match(out, /Available skills \(8\)/);
-  assert.match(out, /fullstack-project-blueprint/);
-  assert.match(out, /qgis-gis-workflow/);
-  assert.match(out, /stop-slop-id/);
-  assert.match(out, /web-design-archetypes/);
+  assert.match(out, /Available skills \(12\)/);
+  for (const id of EXPECTED_SKILLS) {
+    assert.match(out, new RegExp(`\\b${id}\\b`));
+  }
 });
 
-test("CLI info prints details and scripts for qgis-gis-workflow", () => {
-  const out = runCli(["info", "qgis-gis-workflow"]);
-  assert.match(out, /qgis-gis-workflow/);
-  assert.match(out, /inspect_gpkg\.py/);
+test("CLI info prints details, references, and scripts for gis-spatial and new skills", () => {
+  const gis = runCli(["info", "gis-spatial"]);
+  assert.match(gis, /gis-spatial/);
+  assert.match(gis, /inspect_gpkg\.py/);
+
+  const db = runCli(["info", "db-core"]);
+  assert.match(db, /postgis-and-operations\.md/);
+
+  const sec = runCli(["info", "app-security"]);
+  assert.match(sec, /secrets-uupdp-and-infra-hardening\.md/);
+
+  const web3d = runCli(["info", "web-3d"]);
+  assert.match(web3d, /r3f-threejs-architecture\.md/);
 });
 
 test("CLI install copies a single skill, guards overwrite, and allows --force", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rdhgstwn-skills-test-"));
   try {
-    const out = runCli(["install", "qgis-gis-workflow", "--dir", tmp]);
-    assert.match(out, /\[installed\] qgis-gis-workflow/);
-    assert.ok(fs.existsSync(path.join(tmp, "qgis-gis-workflow", "SKILL.md")));
+    const out = runCli(["install", "gis-spatial", "--dir", tmp]);
+    assert.match(out, /\[installed\] gis-spatial/);
+    assert.ok(fs.existsSync(path.join(tmp, "gis-spatial", "SKILL.md")));
     assert.ok(
-      fs.existsSync(path.join(tmp, "qgis-gis-workflow", "scripts", "inspect_gpkg.py"))
+      fs.existsSync(path.join(tmp, "gis-spatial", "scripts", "inspect_gpkg.py"))
     );
 
     assert.throws(
-      () => runCli(["install", "qgis-gis-workflow", "--dir", tmp]),
+      () => runCli(["install", "gis-spatial", "--dir", tmp]),
       /already exists/
     );
 
-    const forced = runCli(["install", "qgis-gis-workflow", "--dir", tmp, "--force"]);
-    assert.match(forced, /\[installed\] qgis-gis-workflow/);
+    const forced = runCli(["install", "gis-spatial", "--dir", tmp, "--force"]);
+    assert.match(forced, /\[installed\] gis-spatial/);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
 
-test("CLI install --all installs all 8 skills", () => {
+test("CLI install --all installs all 12 skills", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rdhgstwn-skills-all-"));
   try {
     runCli(["install", "--all", "--dir", tmp]);
-    const dirs = fs.readdirSync(tmp);
-    assert.equal(dirs.length, 8);
+    const dirs = fs.readdirSync(tmp).sort();
+    assert.deepEqual(dirs, EXPECTED_SKILLS);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

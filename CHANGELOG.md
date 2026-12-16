@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-16
+
+### Added
+- 4 new domain skills expanding the suite to **12 compact, zero-overlap playbooks**:
+  - `web-3d`: Three.js + React Three Fiber (R3F + Drei), `GLB/Draco/KTX2` asset optimization, `GSAP`/scroll choreography, 3D WebGIS (`MapLibre/Deck.gl/CesiumJS`), WebGL memory hygiene, & mobile fallbacks.
+  - `python-ops`: FastAPI + Pydantic v2 service architecture, async vs CPU-bound offloading, geospatial Python (`GeoPandas`/`Rasterio`/`GDAL` windowed reads), Linux CLI automation, & structured AI/RAG services.
+  - `db-core`: PostgreSQL & PostGIS schema modeling, zero-downtime Expand-Contract migrations (Drizzle/Eloquent/Alembic), B-Tree/GIN/GIST indexing, `EXPLAIN ANALYZE`, multi-tenant RLS, pooling, `pg_dump` backup verification, & MySQL 8 bridge.
+  - `app-security`: Proactive secure-by-design controls covering Auth/Session/RBAC, anti-IDOR/BOLA, OWASP Web/API/Mobile guardrails, CSP/SSRF/upload safety, secrets hygiene, Indonesia UU PDP & SPBE compliance, & Linux/Docker/Nginx hardening.
+- Added static Astro architecture reference (`web-stack/references/stack-astro-static.md`) for fast zero-JS marketing/content sites.
+
+### Changed (Breaking — Compact Skill Identifiers)
+- Standardized all 8 existing skill directories, frontmatter `name` fields, and cross-references to compact, non-template 1–2 word identifiers:
+  - `fullstack-project-blueprint` -> `web-stack`
+  - `web-design-archetypes` -> `web-craft`
+  - `figcraft-design` -> `figcraft`
+  - `mobile-app-blueprint` -> `mobile-flutter`
+  - `qgis-gis-workflow` -> `gis-spatial`
+  - `web-deploy-ops` -> `deploy-ops`
+  - `document-writing-suite` -> `doc-studio`
+  - `stop-slop-id` -> `clean-copy`
+- Updated CLI references across `web-stack`, `gis-spatial`, and `doc-studio` to prioritize `playwright-cli --browser=firefox`, `cli-anything-qgis`, and `cli-anything-libreoffice`.
+
 ## [1.4.0] - 2026-12-16
 
 ### Added
@@ -42,6 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Included 8 automated verification and audit scripts across Next.js, Laravel, Flutter, QGIS/GEE, LaTeX/DOCX/XLSX, and EN/ID prose quality checks.
 - Added English README with official technology badges, installation guide, and repository overview.
 
+[2.0.0]: https://github.com/rdhgstwn/agent-skills/compare/v1.4.0...v2.0.0
 [1.4.0]: https://github.com/rdhgstwn/agent-skills/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/rdhgstwn/agent-skills/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/rdhgstwn/agent-skills/compare/v1.1.0...v1.2.0
