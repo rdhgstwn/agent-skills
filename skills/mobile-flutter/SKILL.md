@@ -12,6 +12,7 @@ description: >-
 Playbook arsitektur untuk membangun aplikasi mobile **Android & iOS** yang terstruktur, aman, nyaman di kedua platform, dan bebas siklus tambal-sulam. Inti skill ini fokus pada **Flutter (Dart)** — **Riverpod sebagai default** serta opsi **BLoC/Cubit** — dengan integrasi backend REST (`Laravel Sanctum` / `FastAPI`).
 
 > **Komposisi dengan Skill Lain (Jangan Duplikat):**
+> - **Discovery MVP, Milestone PM & UAT:** kunci di `product-ops`.
 > - **Microcopy & teks UI bebas klise AI:** terapkan standar skill `clean-copy`.
 > - **Keamanan Auth, token storage & API:** kombinasikan dengan `app-security` (dan `security-audit` untuk pen-test).
 > - **Build, emulator, & inspeksi layar langsung:** gunakan plugin `android-cli` dan `android-device-hub`.

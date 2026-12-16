@@ -59,3 +59,14 @@ Setiap layar yang memuat data (lokal maupun API) wajib memakai pembungkus standa
 3. **`Error`:** Pesan ramah non-teknis (jangan tampilkan raw stack trace / HTTP 500 mentah ke user) + tombol **Coba Lagi**.
 4. **`Populated`:** Data utama tampil rapi dengan pemisahan visual yang jelas dan *pull-to-refresh* bila datanya dinamis.
 5. **`Offline Banner` (Non-Blocking):** Bila koneksi terputus pada app yang memakai API, tampilkan banner tipis di atas konten tanpa memblokir fitur offline yang tetap bisa dipakai.
+
+---
+
+## 5. Pola App Design Modern (Onboarding, Bottom Sheet, Izin & Gestur)
+
+1. **Onboarding Ringkas & Bisa Dilewati:** Jangan paksa pengguna melewati 4–5 slide pengantar statis saat pertama buka. Bawa langsung ke nilai inti aplikasi (*Time-to-Value*), sediakan tombol **Lewati**, atau ganti dengan *contextual tooltip* saat fitur pertama kali dipakai.
+2. **Bottom Sheet vs Dialog Modal:**
+   - Gunakan **Modal Bottom Sheet** (bisa di-swipe turun) untuk filter, menu opsi cepat, pemilihan kategori, dan aksi kontekstual yang nyaman dijangkau ibu jari.
+   - Gunakan **Dialog Modal Tengah** hanya untuk keputusan singkat berisiko tinggi (konfirmasi hapus permanen, keluar dari sesi aktif, atau error kritis).
+3. **Just-in-Time Permissions (Anti-Reject):** Dilarang meminta izin lokasi, kamera, atau notifikasi sekaligus di *cold launch*. Minta izin tepat saat pengguna menekan fitur terkait (*"Aktifkan lokasi saat membuka peta terdekat"*) dengan 1 kalimat alasan manfaatnya.
+4. **Gestur & Haptic Feedback Terukur:** Dukung gestur natural (*pull-to-refresh*, *swipe-to-dismiss*, *edge swipe back*) dengan petunjuk visual halus agar mudah ditemukan, dan gunakan `HapticFeedback.selectionClick()` / `lightImpact()` seperlunya untuk aksi penting (bukan setiap ketukan).

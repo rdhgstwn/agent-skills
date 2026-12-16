@@ -38,8 +38,10 @@ Baca **hanya 1 file referensi** yang sesuai kategori proyek aktif:
 - **Hero 3 Detik, Dual-CTA Header, Footer Konversi, Form UX & Anatomi Studi Kasus Agensi:** [hero-conversion-and-ux.md](./references/hero-conversion-and-ux.md)
 - **Tipologi Dashboard, Progressive Disclosure & Anggaran Animasi/Mikro-Interaksi:** [dashboard-and-motion-craft.md](./references/dashboard-and-motion-craft.md)
 - **Sistem Logo Responsif, Brand Identity, Voice/Tone, Shape Language & Aset Identitas Web:** [brand-identity-and-logo-to-web.md](./references/brand-identity-and-logo-to-web.md)
+- **Brand Strategy, Positioning, Brand Architecture, Refresh vs Rebrand & Rollout:** [brand-strategy-and-rebranding.md](./references/brand-strategy-and-rebranding.md)
 - **Katalog 8 Art Direction Lintas Industri, 5 Varian Hero & Protokol Anti-Pengulangan:** [art-direction-catalog.md](./references/art-direction-catalog.md)
 - **Alur Redesign 5 Fase, IA/Mega-Menu, Pricing/Onboarding/Checkout, Micro-States & Technical SEO:** [ux-architecture-flows-and-seo.md](./references/ux-architecture-flows-and-seo.md)
+- **AI Product UX (Calibrated Trust, Source Grounding, Human-in-the-Loop, Streaming & Hybrid UI):** [ai-product-ux.md](./references/ai-product-ux.md)
 
 ---
 
