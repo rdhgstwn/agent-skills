@@ -17,11 +17,10 @@ Pilih **tepat 1 archetype** sebelum menulis CSS atau memilih komponen agar setia
 > 3. **Disiplin Warna 95/5 (Nol Neon, Nol Pelangi):** 95% kanvas & teks netral tajam; warna tegas hanya untuk 1 aksen brand atau status operasional nyata.
 > 4. **Batas Kontras Teks Sekunder (WCAG 2.2 AA):** Teks sekunder wajib tegas terbaca (Light: tinta `#111113`, sekunder `#3A3A3F`, meta `#52525B`, ukuran label penting `≥ 12px`; Dark: `#F5F5F7`, `#D1D1D6`, `#A1A1AA`).
 > 5. **Responsive ≠ Mobile-Friendly:** Di HP (`390px`), jangan paksa 2 kolom sempit; perkecil hero media tetapi **perbesar target sentuh (`≥ 44px`)**, gunakan navigasi layar penuh/bottom bar, dan wajib `0px` horizontal overflow pada `390px`, `768px`, `1440px`, dan `1920px+`.
-> 6. **Larangan Keras Klise Visual Template AI (*Zero AI-Slop UI*):**
->    - **DILARANG** memakai ikon `<Sparkles />` (`✨`) dekoratif di luar fitur AI generatif murni.
->    - **DILARANG** membuat grid fitur berisi kotak pastel `36×36`/`40×40` + ikon garis generik (*icon-in-pastel-square*); ganti dengan **potongan Mini-UI fungsional (Bento HUD)**, **monogram kode tipografis tegas (`01–04`, kode jalur)**, atau **data nyata**.
->    - **DILARANG** memakai warna *teks aksen di atas latar pastel aksen pudar* (`bg-blue-50 text-blue-600` / `bg-accent-soft text-accent`) pada *eyebrow pill*, badge kategori, atau *hover* tombol sekunder karena membuat UI tampak pudar ("versi Lite"). Gunakan badge monokrom kontras tinggi (`#18181B` teks putih atau kaca netral ber-border tegas) dan tombol sekunder kaca/outline netral tajam.
->    - **DILARANG** menempelkan teks HTML font biasa di sebelah simbol logo geometris kustom; bangun **Custom Vector SVG Wordmark** dengan sudut potong dan *optical kerning* yang menyatu dengan simbol.
+> 6. **Larangan Keras Klise Visual Template AI & Aturan Harmoni Tonal (*Zero AI-Slop UI*):**
+>    - **DILARANG** memakai ikon `<Sparkles />` (`✨`) dekoratif, kotak pastel `40×40` berisi ikon garis generik (ganti dengan **Mini-UI Bento nyata** atau **kode monogram tegas**), atau badge/tombol sekunder biru-pudar (`bg-accent-soft text-accent`).
+>    - **DILARANG menabrakkan blok badge hitam pekat (`#000`/`#18181B`) dengan CTA primer berwarna (Cobalt/Emerald):** beri tinta teks *undertone* selaras (mis. Midnight Navy-Slate `#18203B`), batasi warna solid penuh hanya pada **1 CTA primer**, dan gunakan *Cool-Slate Tinted Chip* (`#E7ECF7` teks `#18203B`) untuk tag kecil.
+>    - **DILARANG memasang efek glass timbul pada tombol kecil/chip atau mencampur kapsul `rounded-full` dengan komponen kotak-rounded:** batasi *frosted glass* hanya pada header & panel utama, serta kunci 1 skala sudut seragam (`12px / 8px / 6px`) hingga ke bingkai avatar dan wordmark SVG kustom.
 
 ---
 

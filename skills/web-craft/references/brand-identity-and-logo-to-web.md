@@ -35,14 +35,14 @@ Logo web modern harus dirancang sebagai **ekosistem adaptif** yang tetap tajam d
 
 ## 3. Bahasa Bentuk (*Shape Language*), Ikonografi & Arah Media
 
-- **Shape Language Terkunci:** Pilih satu kepribadian sudut untuk seluruh situs dan terapkan seragam pada tombol, input, kartu, dan media:
+- **Shape Language Terkunci (Larang Campur Kapsul `rounded-full` dengan Kotak-Rounded):** Pilih satu keluarga sudut untuk seluruh situs dan terapkan seragam pada navbar, kartu, tombol, input, badge, hingga bingkai avatar (**dilarang** membungkus menu navbar dalam kapsul lonjong `rounded-full` apabila tombol dan kartunya memakai sudut kotak-halus `6px–12px`):
   - *Presisi / Teknis / Institusional:* `2px–6px` (garis tegas, modern-editorial).
-  - *Produk Digital / SaaS Modern:* `8px–12px` (seimbang, bersih, profesional).
+  - *Produk Digital / SaaS Modern:* `12px` panel (`rounded-xl`), `8px` tombol/input/avatar (`rounded-lg`), `6px` badge (`rounded-md`).
   - *Consumer / Editorial Hangat:* `14px–20px` (ramah, organik, tetap terkendali).
 - **Disiplin Sistem Ikon & Larangan Kotak Ikon Pastel:** Gunakan tepat **1 keluarga ikon** fungsional pada kontrol UI (`24×24px`, garis konsisten `1.5px`–`1.75px`). **Dilarang keras** memakai `<Sparkles />` (`✨`) dekoratif atau menyusun grid kartu fitur/kategori dengan kotak pastel `40×40` berisi ikon garis generik (*AI-template cliché*) — ganti dengan **potongan Mini-UI nyata (Bento HUD)** atau **badge kode monogram tipografis tegas**.
 - **Product UI Framing, Ilustrasi, 3D & Fotografi:**
   - Untuk SaaS/aplikasi, **potongan UI produk nyata** (dengan crop fokus pada fitur inti, bukan screenshot penuh yang terlalu kecil) selalu mengalahkan stok foto generik.
-  - Jika memakai ilustrasi vektor atau 3D ringan (SVG/Blender/Spline/WebGL), kunci satu palet selaras dengan brand, sediakan fallback gambar statis untuk perangkat lambat dan `prefers-reduced-motion`, serta jaga ukuran aset agar tidak merusak LCP.
+  - Jika memakai ilustrasi vektor, avatar karakter pengguna, atau 3D ringan (SVG/Blender/Spline/WebGL), **wajib selaraskan dengan geometri & palet brand**: gunakan bingkai sudut yang sama (`rounded-lg`/`rounded-xl`, bukan lingkaran stiker pelangi), latar studio tonal seragam (nol pink/mint/peach permen), proporsi anatomi dewasa (tanpa pipi merah kartun), dan pakaian berwarna senada palet aplikasi.
   - Untuk fotografi, kunci arah pencahayaan, rasio aspek (`16:9`, `4:3`, `3:2`), dan treatment tone agar seluruh galeri terasa satu keluarga.
 
 ---
