@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-16
+
+### Added
+- New Skill #13 **`product-ops`** covering startup product discovery, MVP scoping (*MoSCoW*, *Impact vs Effort*, *build vs buy*, PMF metrics), project management (*vertical-slice* milestones, *scope creep* Change Request control, handoff, risk register), and end-to-end QA/UAT & pre-flight launch checklists (`3` modular references).
+- Added 2 new on-demand craft references to **`web-craft`** (`11` references total):
+  - `references/brand-strategy-and-rebranding.md`: positioning statement, 4 Brand Architecture models, Brand Refresh vs Full Rebrand, Brand Equity Audit, and 3-phase rollout.
+  - `references/ai-product-ux.md`: probabilistic UI design, calibrated trust & source grounding, Human-in-the-Loop diff/review patterns, streaming micro-states, and contextual hybrid AI UX.
+- Expanded **`mobile-flutter`** (`references/adaptive-mobile-ui-ux.md`) with modern App Design patterns: skippable onboarding, bottom sheet vs modal ergonomics, just-in-time permission priming, and gesture/haptic feedback.
+
+### Changed
+- Aligned cross-skill boundaries across `web-stack`, `mobile-flutter`, `web-craft`, and `product-ops` so every phase from discovery to launch has one clear owner with zero overlap.
+
 ## [2.0.1] - 2026-12-16
 
 ### Added
@@ -72,6 +84,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Included 8 automated verification and audit scripts across Next.js, Laravel, Flutter, QGIS/GEE, LaTeX/DOCX/XLSX, and EN/ID prose quality checks.
 - Added English README with official technology badges, installation guide, and repository overview.
 
+[2.1.0]: https://github.com/rdhgstwn/agent-skills/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/rdhgstwn/agent-skills/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/rdhgstwn/agent-skills/compare/v1.4.0...v2.0.0
 [1.4.0]: https://github.com/rdhgstwn/agent-skills/compare/v1.3.0...v1.4.0

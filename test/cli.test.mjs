@@ -20,6 +20,7 @@ const EXPECTED_SKILLS = [
   "figcraft",
   "gis-spatial",
   "mobile-flutter",
+  "product-ops",
   "python-ops",
   "web-3d",
   "web-craft",
@@ -33,7 +34,7 @@ function runCli(args) {
   });
 }
 
-test("discovers all 12 compact bundled skills with matching frontmatter names", () => {
+test("discovers all 13 compact bundled skills with matching frontmatter names", () => {
   const skills = discoverSkills();
   assert.deepEqual(
     skills.map((s) => s.id),
@@ -45,9 +46,9 @@ test("discovers all 12 compact bundled skills with matching frontmatter names", 
   }
 });
 
-test("CLI list prints all 12 compact skill identifiers", () => {
+test("CLI list prints all 13 compact skill identifiers", () => {
   const out = runCli(["list"]);
-  assert.match(out, /Available skills \(12\)/);
+  assert.match(out, /Available skills \(13\)/);
   for (const id of EXPECTED_SKILLS) {
     assert.match(out, new RegExp(`\\b${id}\\b`));
   }
@@ -66,6 +67,14 @@ test("CLI info prints details, references, and scripts for gis-spatial and new s
 
   const web3d = runCli(["info", "web-3d"]);
   assert.match(web3d, /r3f-threejs-architecture\.md/);
+
+  const product = runCli(["info", "product-ops"]);
+  assert.match(product, /discovery-prd-and-mvp\.md/);
+  assert.match(product, /qa-and-uat-matrix\.md/);
+
+  const craft = runCli(["info", "web-craft"]);
+  assert.match(craft, /brand-strategy-and-rebranding\.md/);
+  assert.match(craft, /ai-product-ux\.md/);
 });
 
 test("CLI install copies a single skill, guards overwrite, and allows --force", () => {
@@ -90,7 +99,7 @@ test("CLI install copies a single skill, guards overwrite, and allows --force", 
   }
 });
 
-test("CLI install --all installs all 12 skills", () => {
+test("CLI install --all installs all 13 skills", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rdhgstwn-skills-all-"));
   try {
     runCli(["install", "--all", "--dir", tmp]);

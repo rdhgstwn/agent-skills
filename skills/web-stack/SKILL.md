@@ -12,7 +12,8 @@ description: >-
 Playbook inti arsitektur web untuk mencegah siklus tambal-sulam (*fix-fix-fix*). Mendukung dua **Golden Full-Stack** (`Next.js` & `Laravel`) plus jalur **Static Content (`Astro`)** tanpa tumpang tindih.
 
 > **Batas Peran dengan Skill Lain (Nol Duplikasi):**
-> - **Layout, Branding, Art Direction & SEO:** kunci di `web-craft` (gunakan `figcraft` untuk kanvas visual live, `web-3d` jika butuh scene Three.js/WebGL, dan `clean-copy` untuk microcopy ID/EN).
+> - **Discovery, MVP Scoping, PM & UAT:** kunci ruang lingkup, milestone, dan matriks QA/UAT di `product-ops`.
+> - **Layout, Branding, Art Direction, AI UX & SEO:** kunci di `web-craft` (gunakan `figcraft` untuk kanvas visual live, `web-3d` jika butuh scene Three.js/WebGL, dan `clean-copy` untuk microcopy ID/EN).
 > - **Database & PostGIS:** serahkan desain skema, indeks, migrasi aman, dan tuning ke `db-core`.
 > - **Keamanan Aplikasi:** terapkan proteksi OWASP, Auth/RBAC, multi-tenant, & UU PDP lewat `app-security` (audit mendalam via `security-audit`).
 > - **Arsitektur & Kualitas Kode:** kombinasikan dengan `domain-modeling`, `codebase-design`, `tdd`, `test-value`, `systematic-debugging`, `simplify-codebase`, dan `verification-before-completion`.
