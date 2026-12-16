@@ -19,7 +19,7 @@ Built and maintained by **[Ridho Gustiawan](https://rdhgstwn.vercel.app)** (`@rd
 | Skill | Domain | What It Covers | Included Scripts |
 | :--- | :--- | :--- | :--- |
 | **[fullstack-project-blueprint](./skills/fullstack-project-blueprint/SKILL.md)** | Web Full-Stack | 6-phase delivery workflow for Next.js (TS + Drizzle + Postgres) and Laravel + Inertia + Vue 3, multi-tenant isolation, 4-device UI, and 4-viewport QA | `audit-4viewports.mjs` |
-| **[web-design-archetypes](./skills/web-design-archetypes/SKILL.md)** | Web Layout & Craft Systems | 6 category-specific web architectures (Editorial Portfolio, Product Landing, Catalog Directory, Focused Workspace, Institutional Portal, Spatial Command) plus 8pt/12-col grid, 3-layer design tokens, modular typography, dark-mode surface elevation, 3-second hero CRO, dashboard typologies & motion budgets | — |
+| **[web-design-archetypes](./skills/web-design-archetypes/SKILL.md)** | Web Layout, Brand & Craft Systems | 6 category-specific web architectures, 8 cross-industry art direction recipes + 4-coordinate anti-repetition contract, responsive logo & brand-to-web identity systems, 8pt/12-col grid, 3-layer tokens, hero CRO, UX flows/micro-states, technical SEO, Core Web Vitals, dashboard typologies & motion budgets | — |
 | **[figcraft-design](./skills/figcraft-design/SKILL.md)** | UI/UX Design | Live visual canvas workflow with FigCraft MCP, design-token handoff to Tailwind CSS, PNG self-checks, and post-build `compare_design` QA | — |
 | **[web-deploy-ops](./skills/web-deploy-ops/SKILL.md)** | DevOps / Deploy | Production release SOP for Next.js and Laravel across Free/Hobby (Vercel/Cloudflare + Neon) and Self-Hosted VPS (Docker + Coolify/Dokploy + backups + rollback) | — |
 | **[mobile-app-blueprint](./skills/mobile-app-blueprint/SKILL.md)** | Mobile (Flutter) | 7-stage cross-platform Android & iOS playbook (Flutter + Riverpod/BLoC, Laravel Sanctum API, OWASP MASVS security, offline-first sync) | `audit_mobile_project.sh` |
@@ -50,7 +50,7 @@ npx skills add rdhgstwn/agent-skills --skill qgis-gis-workflow
 Published automatically to [GitHub Packages](https://github.com/rdhgstwn/agent-skills/packages) on every release:
 
 ```bash
-# List all 7 bundled skills
+# List all 8 bundled skills
 npx --registry=https://npm.pkg.github.com @rdhgstwn/agent-skills list
 
 # Inspect scripts & references inside a skill
