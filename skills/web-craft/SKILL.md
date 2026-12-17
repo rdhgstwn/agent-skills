@@ -53,6 +53,8 @@ Baca **hanya 1 file referensi** yang sesuai kategori proyek aktif:
 - **Katalog 8 Art Direction Lintas Industri, 5 Varian Hero & Protokol Anti-Pengulangan:** [art-direction-catalog.md](./references/art-direction-catalog.md)
 - **Alur Redesign 5 Fase, IA/Mega-Menu, Pricing/Onboarding/Checkout, Micro-States & Technical SEO:** [ux-architecture-flows-and-seo.md](./references/ux-architecture-flows-and-seo.md)
 - **AI Product UX (Calibrated Trust, Source Grounding, Human-in-the-Loop, Streaming & Hybrid UI):** [ai-product-ux.md](./references/ai-product-ux.md)
+- **Otomasi Favicon, PWA Icons & Kartu OpenGraph `1200×630` dari 1 SVG:** `node scripts/generate-web-assets.mjs --logo=logo.svg --name="Brand" --tagline="..." --out=./public`
+- **Batas Skill Terkait:** untuk **AI SEO (`llms.txt`), Programmatic SEO & eksperimen konversi** gunakan `growth-seo`.
 
 ---
 

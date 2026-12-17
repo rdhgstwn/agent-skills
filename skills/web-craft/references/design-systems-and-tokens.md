@@ -64,3 +64,12 @@ Susun komponen mengikuti hierarki **Atomic Design** agar 1:1 antara desain dan k
 1. **Batasi Hanya pada Bidang Struktural Utama:** Gunakan `backdrop-filter: blur(22px–26px) saturate(175%–185%)` **hanya** pada Sticky Topbar (`.glass-nav`), Panel Showcase Mengambang (`.surface-float`), dan Modal. Untuk sticky navbar di Light Mode, kunci opasitas **`≥ 0.94–0.95`** agar teks gelap yang lewat di bawahnya tidak pernah membayang menembus logo.
 2. **Tombol Sekunder & Chip Wajib Rata/Tenang (Menyatu):** Tombol sekunder memakai *flat hairline outline* (`bg-transparent border-border-strong hover:bg-surface-subtle`, tanpa *shadow* kaca), aksi sekunder di header (`Masuk`) cukup teks bersih tanpa kotak, dan container mikro memakai latar *recessed* tenang tanpa efek emboss.
 3. **Bias Cahaya Setempat (Tanpa Grid Kertas Milimeter):** Letakkan pendar *radial glow* dan *dot-matrix* halus hanya di belakang panel showcase utama — biarkan kanvas halaman selebihnya bersih bernapas.
+
+---
+
+## 6. Disiplin Primitif Headless & Anti-Template `shadcn/ui`
+
+Memakai primitif *accessibility-first* (`Radix UI`, `shadcn/ui`, `Headless UI`) sangat dianjurkan untuk fokus keyboard dan ARIA, tetapi **dilarang keras membiarkan tampilan default pabrikan `shadcn/ui` mentah**:
+1. **Timpa Token & Skala Sudut Sejak Awal:** Petakan variabel CSS komponen langsung ke 3-lapis token proyek (`--bg`, `--surface`, `--ink`, `--action-primary`) dan kunci satu keluarga sudut proyek (`12px / 8px / 6px`) — jangan mencampur `rounded-md` bawaan `shadcn` dengan `rounded-2xl` liar di komponen lain.
+2. **Hapus `<CardDescription>` Penghias Kosong:** Jangan memasang `<CardHeader><CardTitle>...</CardTitle><CardDescription>...</CardDescription>` di setiap kotak hanya karena komponennya tersedia; jika judul kartu sudah jelas, langsung masuk ke isi data (`clean-copy`).
+3. **Kustomisasi Input, Tabel & Dialog:** Gunakan tinggi kontrol proporsional (`h-10` desktop, `min-h-11` mobile), `focus-visible` ring setipis `2px` selaras aksen brand, *table header* tanpa garis bertumpuk berat, dan modal dengan *backdrop blur* halus yang tenang.

@@ -28,6 +28,11 @@ Baca **hanya** referensi yang relevan dengan fase pengerjaan:
 | **Auth, Session, RBAC & Multi-Tenant:** `Argon2id`/`bcrypt`, cookie `HttpOnly`, anti-IDOR/BOLA, rate-limiting login, & rotasi token | [auth-rbac-and-tenant-isolation.md](./references/auth-rbac-and-tenant-isolation.md) |
 | **OWASP Web, API & Mobile Guardrails:** SQLi, XSS/CSP, CSRF, SSRF, sanitasi file upload, mass-assignment, security headers, & MASVS mobile | [owasp-web-api-mobile-guards.md](./references/owasp-web-api-mobile-guards.md) |
 | **Secrets, Kepatuhan UU PDP / SPBE & Infra Hardening:** hygiene `.env`, minimisasi/enkripsi PII (NIK), audit log, serta hardening Docker/Nginx/VPS Linux | [secrets-uupdp-and-infra-hardening.md](./references/secrets-uupdp-and-infra-hardening.md) |
+| **Differential PR Review, Supply-Chain Risk & Sharp Edges:** audit cepat `git diff` pra-rilis, anti-race-condition/TOCTOU, *lifecycle script* npm/PyPI, & inventaris auth endpoint | [differential-review-and-supply-chain.md](./references/differential-review-and-supply-chain.md) |
+
+### Skrip Otomatis Bawaan (`scripts/`)
+- **Pemindai Postur Keamanan, Supply-Chain, Sharp Edges & Inventaris Auth API:**
+  `bash scripts/audit_security_posture.sh .`
 
 ---
 

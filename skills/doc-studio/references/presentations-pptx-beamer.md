@@ -1,6 +1,6 @@
-# Presentasi Profesional: PowerPoint (`.pptx`) & LaTeX `Beamer` (`.pdf`)
+# Presentasi Profesional: PowerPoint (`.pptx`), LaTeX `Beamer` (`.pdf`) & Interactive HTML (`FrontendSlides`)
 
-Panduan merancang dan memproduksi slide presentasi lintas kebutuhan (**Sidang Skripsi/Tesis, Seminar/Konferensi, Paparan Proyek/Klien/Instansi, Paparan Data/GIS, hingga Pitch Bisnis**) yang bersih, tajam, bebas klise AI, dan terverifikasi secara visual.
+Panduan merancang dan memproduksi slide presentasi lintas kebutuhan (**Sidang Skripsi/Tesis, Seminar/Konferensi, Paparan Proyek/Klien/Instansi, Paparan Data/GIS, hingga Pitch Bisnis Interaktif**) yang bersih, tajam, bebas klise AI, dan terverifikasi secara visual.
 
 ---
 
@@ -11,6 +11,7 @@ Panduan merancang dan memproduksi slide presentasi lintas kebutuhan (**Sidang Sk
 | **Paparan bisnis, klien, instansi, laporan proyek, kuliah/seminar yang perlu diedit ulang di PowerPoint / LibreOffice Impress** | **`.pptx` via `python-pptx`** | Kontrol penuh atas posisi kotak, palet warna korporat, kartu KPI, grafik 300 DPI, tabel bersih, *speaker notes*, dan pengisian template `.pptx` resmi instansi. |
 | **Draft cepat slide terstruktur dari Markdown + template `.pptx` eksisting** | **`.pptx` via `pandoc -t pptx --reference-doc`** | Cepat untuk dek sederhana berstruktur heading; hindari jika butuh layout multi-kolom/kartu kompleks. |
 | **Sidang skripsi/tesis, konferensi ilmiah, presentasi penuh rumus matematika, sitasi `.bib`, atau peta vektor** | **`.pdf` via LaTeX `Beamer`** | Tipografi matematika & peta vektor tajam di proyektor 4K, sitasi langsung dari `references.bib`, nol risiko font bergeser antar komputer. |
+| **Demo produk live, pitch startup, paparan WebGIS/arsitektur interaktif beranimasi halus yang bisa dibuka di browser mana pun & dicetak ke PDF** | **`.html` Self-Contained Web Deck (`FrontendSlides`)** | Mendukung animasi *spring* halus, diagram/peta interaktif hidup, pintasan keyboard (`←/→/Space/F/G`), berjalan *offline* dalam 1 file HTML tanpa ketergantungan Office, dan tetap bisa diekspor ke PDF `16:9` tajam. |
 
 > **Jalur A (Template `.pptx` Resmi Tersedia):** Buka langsung `Presentation("template_resmi.pptx")` dan gunakan `slide_layouts` bawaan template tersebut — jangan menimpa logo/master slide instansi dengan gambar manual.
 
@@ -75,6 +76,22 @@ pandoc slides.md \
 \setbeamertemplate{footline}[frame number]
 \usepackage{booktabs,graphicx,siunitx}
 ```
+
+### `FrontendSlides` — Self-Contained Animated HTML Web Deck (`16:9` + Ekspor PDF)
+Saat user menginginkan presentasi browser modern bergaya produk teknologi:
+1. **Kanvas Skala Tetap `1600×900` (`16:9`) yang Menyesuaikan Layar Otomatis:** Hitung `scale = Math.min(window.innerWidth / 1600, window.innerHeight / 900)` pada stage pusat agar proporsi kartu, grafik SVG, dan tipografi tidak pernah bergeser atau memunculkan *scrollbar* di proyektor resolusi berapa pun.
+2. **Kontrol Navigasi Standar Presenter:** Dukung `ArrowRight` / `Space` / `PageDown` (maju), `ArrowLeft` / `PageUp` (mundur), `Home` / `End`, tombol `F` (*Fullscreen*), tombol `G` (*Grid Overview* semua slide), *progress bar* `2px` halus di tepi bawah, dan indikator `03 / 12` memakai `tabular-nums`.
+3. **Animasi Stagger Halus & Print-to-PDF 1 Klik:** Gunakan kurva `cubic-bezier(0.19, 1, 0.22, 1)` (`260ms–420ms`, hormati `prefers-reduced-motion`) dan wajib sertakan aturan cetak agar `Ctrl+P -> Save as PDF` mencetak seluruh slide secara utuh tanpa terpotong:
+   ```css
+   @media print {
+     @page { size: 16in 9in; margin: 0; }
+     body { background: #fff !important; overflow: visible !important; }
+     .slide { position: relative !important; opacity: 1 !important; transform: none !important;
+              width: 16in !important; height: 9in !important; page-break-after: always; display: flex !important; }
+     .deck-hud { display: none !important; }
+   }
+   ```
+4. **Audit Visual Firefox per Slide:** Buka file `.html` di `playwright-cli --browser=firefox` pada resolusi `1600×900`, tekan `ArrowRight` melintasi slide `1..N`, dan pastikan `scrollHeight <= 900` serta nol elemen bertumpuk pada setiap slide.
 
 ---
 

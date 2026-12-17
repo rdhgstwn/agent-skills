@@ -47,9 +47,21 @@ Logo web modern harus dirancang sebagai **ekosistem adaptif** yang tetap tajam d
 
 ---
 
-## 4. Checklist Aset Identitas Web Sebelum Launch
+## 4. Checklist & Otomasi Aset Identitas Web (`generate-web-assets.mjs`)
 
-1. `favicon.svg` (adaptif light/dark jika perlu) + `favicon.ico` + `apple-touch-icon.png` (`180×180`).
-2. Gambar Open Graph (`1200×630` PNG/WebP) dengan logo jelas, judul terbaca, dan kontras kuat untuk preview WhatsApp/LinkedIn/X.
-3. `manifest.webmanifest` lengkap dengan `name`, `short_name`, `theme_color`, `background_color`, dan ikon `192`/`512`.
-4. Logo di header selalu mengarah ke beranda (`/`) dengan `aria-label` jelas dan atribut dimensi eksplisit agar nol *layout shift*.
+Gunakan skrip bawaan `node scripts/generate-web-assets.mjs` untuk menghasilkan seluruh paket aset identitas dari **1 file master SVG logo** secara konsisten:
+1. `icon.svg` + `favicon.ico` (`32×32` terbungkus container ICO valid) + `apple-touch-icon.png` (`180×180`).
+2. Gambar Open Graph (`og-image.png`, `1200×630`, `< 300 KB`) dengan simbol + wordmark jelas, judul kontras tinggi, dan metrik ringkas untuk preview WhatsApp/LinkedIn/X/Threads.
+3. `manifest.webmanifest` lengkap dengan `name`, `short_name`, `theme_color`, `background_color`, dan ikon PWA `icon-192.png` / `icon-512.png`.
+4. Logo di header selalu mengarah ke beranda publik (atau dashboard aktif bila pengguna sudah di dalam sesi terkunci aplikasi) dengan `aria-label` jelas dan dimensi eksplisit (`CLS = 0`).
+
+---
+
+## 5. Canvas Design: Poster, Carousel Sosial (`1080×1350`) & Aset Visual Cetak
+
+Saat membuat materi visual statis pendukung brand (poster pengumuman batch, *carousel* edukasi Instagram/LinkedIn, kartu skor, atau spanduk rilis), jangan mengandalkan generator gambar AI raster yang hurufnya sering melenceng:
+- **Bangun di Kanvas HTML/SVG Terukur -> Ekspor via Firefox (`deviceScaleFactor: 2`):**
+  - *Instagram / Threads Portrait Carousel:* `1080×1350` (`4:5`), margin aman tepi `72px`, nomor slide `01/05` di pojok atas, maksimal 1 judul + 4–6 poin/kartu ringkas per slide.
+  - *Square Post / Pengumuman:* `1080×1080` (`1:1`), margin aman `64px`.
+  - *Poster Cetak / Sertifikat / Lembar Resmi A4:* gunakan generator vektor murni (`pdf-lib` atau SVG-ke-PDF `300 DPI`) dengan path SVG logo brand asli 1:1.
+- **Satu DNA dengan Website Utama:** Pakai palet warna tonal, skala sudut (`12px/8px`), keluarga font, dan ikon vektor `<svg>` yang sama persis dengan aplikasi utamanya (nol emoji Unicode, nol efek neon pendar murahan).

@@ -1,10 +1,10 @@
 {
   "name": "@rdhgstwn/agent-skills",
-  "version": "2.1.0",
-  "description": "Zero-dependency CLI & curated collection of 13 compact, modular SKILL.md playbooks across Product, Web, 3D, Mobile, GIS, Python, Database, Security, Deploy, Docs, and Copy.",
+  "version": "2.3.0",
+  "description": "Zero-dependency CLI & curated collection of 14 compact, zero-overlap SKILL.md playbooks across Product, Growth/SEO, Web, 3D, Mobile, GIS, Python, Database, Security, Deploy, Docs, and Copy.",
   "type": "module",
   "license": "MIT",
-  "author": "Ridho Gustiawan <rdhgstwnn18@gmail.com> (https://rdhgstwn.vercel.app)",
+  "author": "Ridho Gustiawan <rdhgstwnn18@gmail.com> (https://rdhgstwn.my.id)",
   "homepage": "https://github.com/rdhgstwn/agent-skills#readme",
   "repository": {
     "type": "git",
@@ -24,7 +24,8 @@
     "laravel",
     "flutter",
     "qgis",
-    "gis"
+    "gis",
+    "seo"
   ],
   "bin": {
     "rdhgstwn-skills": "./bin/cli.mjs",

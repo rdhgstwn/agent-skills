@@ -19,6 +19,7 @@ const EXPECTED_SKILLS = [
   "doc-studio",
   "figcraft",
   "gis-spatial",
+  "growth-seo",
   "mobile-flutter",
   "product-ops",
   "python-ops",
@@ -34,7 +35,7 @@ function runCli(args) {
   });
 }
 
-test("discovers all 13 compact bundled skills with matching frontmatter names", () => {
+test("discovers all 14 compact bundled skills with matching frontmatter names", () => {
   const skills = discoverSkills();
   assert.deepEqual(
     skills.map((s) => s.id),
@@ -46,15 +47,15 @@ test("discovers all 13 compact bundled skills with matching frontmatter names", 
   }
 });
 
-test("CLI list prints all 13 compact skill identifiers", () => {
+test("CLI list prints all 14 compact skill identifiers", () => {
   const out = runCli(["list"]);
-  assert.match(out, /Available skills \(13\)/);
+  assert.match(out, /Available skills \(14\)/);
   for (const id of EXPECTED_SKILLS) {
     assert.match(out, new RegExp(`\\b${id}\\b`));
   }
 });
 
-test("CLI info prints details, references, and scripts for gis-spatial and new skills", () => {
+test("CLI info prints details, references, and scripts for core and new deep skills", () => {
   const gis = runCli(["info", "gis-spatial"]);
   assert.match(gis, /gis-spatial/);
   assert.match(gis, /inspect_gpkg\.py/);
@@ -63,7 +64,8 @@ test("CLI info prints details, references, and scripts for gis-spatial and new s
   assert.match(db, /postgis-and-operations\.md/);
 
   const sec = runCli(["info", "app-security"]);
-  assert.match(sec, /secrets-uupdp-and-infra-hardening\.md/);
+  assert.match(sec, /differential-review-and-supply-chain\.md/);
+  assert.match(sec, /audit_security_posture\.sh/);
 
   const web3d = runCli(["info", "web-3d"]);
   assert.match(web3d, /r3f-threejs-architecture\.md/);
@@ -74,32 +76,37 @@ test("CLI info prints details, references, and scripts for gis-spatial and new s
 
   const craft = runCli(["info", "web-craft"]);
   assert.match(craft, /brand-strategy-and-rebranding\.md/);
-  assert.match(craft, /ai-product-ux\.md/);
+  assert.match(craft, /generate-web-assets\.mjs/);
+
+  const growth = runCli(["info", "growth-seo"]);
+  assert.match(growth, /technical-seo-and-ai-geo\.md/);
+  assert.match(growth, /programmatic-seo-at-scale\.md/);
+  assert.match(growth, /audit-seo-geo\.mjs/);
 });
 
 test("CLI install copies a single skill, guards overwrite, and allows --force", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rdhgstwn-skills-test-"));
   try {
-    const out = runCli(["install", "gis-spatial", "--dir", tmp]);
-    assert.match(out, /\[installed\] gis-spatial/);
-    assert.ok(fs.existsSync(path.join(tmp, "gis-spatial", "SKILL.md")));
+    const out = runCli(["install", "growth-seo", "--dir", tmp]);
+    assert.match(out, /\[installed\] growth-seo/);
+    assert.ok(fs.existsSync(path.join(tmp, "growth-seo", "SKILL.md")));
     assert.ok(
-      fs.existsSync(path.join(tmp, "gis-spatial", "scripts", "inspect_gpkg.py"))
+      fs.existsSync(path.join(tmp, "growth-seo", "scripts", "audit-seo-geo.mjs"))
     );
 
     assert.throws(
-      () => runCli(["install", "gis-spatial", "--dir", tmp]),
+      () => runCli(["install", "growth-seo", "--dir", tmp]),
       /already exists/
     );
 
-    const forced = runCli(["install", "gis-spatial", "--dir", tmp, "--force"]);
-    assert.match(forced, /\[installed\] gis-spatial/);
+    const forced = runCli(["install", "growth-seo", "--dir", tmp, "--force"]);
+    assert.match(forced, /\[installed\] growth-seo/);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
 
-test("CLI install --all installs all 13 skills", () => {
+test("CLI install --all installs all 14 skills", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rdhgstwn-skills-all-"));
   try {
     runCli(["install", "--all", "--dir", tmp]);

@@ -103,3 +103,12 @@ Setiap kata di antarmuka kerja wajib membawa **informasi baru yang mendorong aks
 | **Catatan mengulang baris di atasnya** | Baris tabel menulis `TKP · 45 soal (skala 1–5) · PG 166`, lalu catatan di bawahnya menulis *"Ambang batas TKP minimal 166 dari 45 soal berbobot 1–5."* | Tulis hanya fakta baru: *"Tanpa nilai minus untuk jawaban salah atau kosong."* |
 | **Tombol ganda duplikat navigasi** | Sidebar desktop sudah menampilkan `Materi` dan `Bank Soal`, lalu header halaman menambah tombol `Buka Materi` dan `Kelola Bank Soal`. | Hapus tombol duplikat; biarkan navigasi utama jadi satu sumber jalur. |
 | **Pamer infrastruktur di UI pengguna** | *"Tersimpan permanen di basis data PostgreSQL lokal dengan validasi skema ketat."* | Hapus, atau tulis seperlunya bila ada batasan format (*"Wajib 5 opsi A–E dan rujukan."*). |
+
+---
+
+## 8. Naskah Video, Reels & Voiceover Anti-Template AI (Lisan Mengalir)
+
+Naskah suara (*Voiceover*) berbeda total dari teks buku paket. Jika dibacakan terdengar seperti guru robot atau iklan AI generik, penonton langsung menggulir layar dalam 1 detik:
+- **DILARANG Pembuka Klise Reels AI:** Hapus kalimat seperti *"Jangan skip dulu!"*, *"Tahukah kamu?"*, *"Stop scroll!"*, *"Berikut adalah 3 cara..."*, atau *"Perhatikan gambar berikut dengan saksama."*
+- **Gunakan Bahasa Lisan Mengalir dengan Variasi Panjang-Pendek:** Campur kalimat pancingan pendek (*"Bentar... absen dulu."* / *"Tumpuk aja langsung!"*) dengan kalimat reaksi spontan. Ganti istilah kaku buku cetak (*"diagonal kiri-atas berimpit saling meniadakan"*) menjadi visual sehari-hari yang langsung terbayang (*"garis miring pojok kiri-atas itu kembar, aduin aja langsung musnah!"*).
+- **Potong Subtitle Berdasarkan Frase Napas (Bukan Hitung 3 Kata Buta):** Jangan pernah memenggal *caption* layar secara mekanis setiap 3 kata yang merusak struktur frase (mis. salah: `"Jawabannya C lima"` / `"juga sama kotak"` -> benar: `"FIX C!"` lalu `"+5 Poin Gratis!"`).

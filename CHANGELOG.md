@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-18
+
+### Added
+- **New Skill #14 `growth-seo`** (`3` modular references + `1` executable CLI: `audit-seo-geo.mjs`):
+  - Covers fix-first Technical SEO, WhatsApp/X/Threads OpenGraph unfurl compliance (`1200×630`, `< 300–600 KB`, absolute HTTPS), **AI Search / Generative Engine Optimization (`GEO`, `public/llms.txt`, AI Search Crawler `robots.txt` split, connected `Schema.org` `@graph` Entity JSON-LD)**, database-backed **Programmatic SEO (`pSEO`)** with `>= 40%` differentiation & auto-`noindex` thin-bucket gates, ethical conversion psychology (*Zero-Auth Aha Moment*, *Mastery Gating*), SaaS/Freemium pricing architecture, and statistically valid A/B experimentation.
+- **Automated Web Identity & OG Generator (`web-craft/scripts/generate-web-assets.mjs`):** Deterministically renders `icon.svg`, binary `favicon.ico` (`32×32`), `apple-touch-icon.png` (`180×180`), `icon-192.png`, `icon-512.png`, `og-image.png` (`1200×630`), and `manifest.webmanifest` from a single master SVG mark via Playwright Firefox, plus anti-default `shadcn/ui` primitive rules and `CanvasDesign` (`1080×1350` social carousels & posters).
+- **Differential PR Security Review & Posture Scanner (`app-security`):** Added `references/differential-review-and-supply-chain.md` (Trail of Bits-inspired `git diff` trust-boundary review, TOCTOU race guards, supply-chain `postinstall` risk, sharp-edge APIs) and executable `scripts/audit_security_posture.sh` (secret scan, lockfile/lifecycle audit, sharp-edges check, and Next.js API route auth inventory).
+- **Interactive HTML Web Decks (`doc-studio`):** Expanded `presentations-pptx-beamer.md` with **`FrontendSlides`** (`1600×900` auto-scaled self-contained HTML decks with keyboard presenter shortcuts and `@media print` 1-click vector PDF export).
+
+### Changed
+- Updated canonical author website URL across `package.json` and `README.md` to `https://rdhgstwn.my.id`.
+
 ## [2.2.3] - 2026-12-17
 
 ### Changed
