@@ -29,7 +29,7 @@ Jangan muat semua file sekaligus. Baca file referensi yang relevan dengan tugas 
 | Preset warna (KLHK, MapBiomas, Esri, RTRW, BIG, Simpangan), auto-`.qml`, `style_tokens.json` | [symbology-palettes.md](./references/symbology-palettes.md) |
 | Deliniasi DAS, DEMNAS/FABDEM, GRASS/Whitebox, snap pour point, 3 level analisis banjir | [hydrology-flood.md](./references/hydrology-flood.md) |
 | Integrasi Google Earth Engine (Python API / JS Editor), Sentinel/SAR/CHIRPS, aturan export | [gee-integration.md](./references/gee-integration.md) |
-| Standar Print Layout (SOP AMDAL/RTRW, Jurnal/Riset, Eksekutif, Survei Lapangan/GeoPDF) | [layout-standards.md](./references/layout-standards.md) |
+| Standar Print Layout (5 Preset: SNI/BIG Formal, Industri/KLHK Wall Map, Jurnal/Riset, Eksekutif, Lapangan/GeoPDF) | [layout-standards.md](./references/layout-standards.md) |
 | Handoff ke WebGIS (Statis GeoJSON/PMTiles & Dinamis PostgreSQL/PostGIS + MVT/MapLibre) | [webgis-handoff.md](./references/webgis-handoff.md) |
 | **Skrip Utilitas:** Scaffold 5 folder + `ANALYSIS_LOG.md`, inspeksi `.gpkg`, & audit QA `.xlsx` | [init_gis_project.sh](./scripts/init_gis_project.sh), [inspect_gpkg.py](./scripts/inspect_gpkg.py), [audit_excel_outputs.py](./scripts/audit_excel_outputs.py) |
 
@@ -107,6 +107,7 @@ Baca detail di [attribute-schema.md](./references/attribute-schema.md) dan [geop
   - Terapkan nama kolom `snake_case`, tipe data ketat (kode BPS/berawalan nol wajib `String`, luas/angka wajib `Real/Integer`), dan bersihkan spasi ganda/inkonsistensi teks (`trim`).
   - Sebelum `Intersect`/`Union`, jalankan `Refactor fields` untuk memilih kolom inti saja dan **menghapus/rename kolom `fid` lama** agar tidak gagal *UNIQUE constraint* di GeoPackage.
 - **Hitung Ulang Metrik Pasca-Overlay:** Wajib hitung ulang `luas_ha` (`$area / 10000`) setelah `Clip`/`Intersect`/`Dissolve`, lakukan **cek neraca luas** sebelum vs sesudah, dan periksa *sliver polygons*.
+- **Anti-Double-Count pada *Spatial Join* (*One-to-Many*):** Sebelum menghitung agregasi statistik (jumlah bangunan/kelurahan/luas) dari hasil `joinattributesbylocation` atau `Intersect` antar-poligon bertumpuk, wajib cek rasio `fitur_sesudah / fitur_sebelum` dan lakukan deduplikasi berdasarkan ID fitur asli atau pilih aturan `largest overlap` / `centroid within` agar angka tidak menggelembung ganda (*overcount*).
 - **Verifikasi:** Jalankan `qgis:checkvalidity` — jumlah fitur di *Invalid output* wajib **0**; cek jumlah fitur & total luas masuk akal.
 
 ### Tahap 4 — Manajemen Workspace, Otomatisasi & Simbologi
