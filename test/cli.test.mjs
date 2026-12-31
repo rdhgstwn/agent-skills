@@ -20,7 +20,6 @@ const EXPECTED_SKILLS = [
   "figcraft",
   "gis-spatial",
   "growth-seo",
-  "mobile-flutter",
   "product-ops",
   "python-ops",
   "web-3d",
@@ -35,7 +34,7 @@ function runCli(args) {
   });
 }
 
-test("discovers all 14 compact bundled skills with matching frontmatter names", () => {
+test("discovers all 13 compact bundled skills with matching frontmatter names", () => {
   const skills = discoverSkills();
   assert.deepEqual(
     skills.map((s) => s.id),
@@ -47,9 +46,9 @@ test("discovers all 14 compact bundled skills with matching frontmatter names", 
   }
 });
 
-test("CLI list prints all 14 compact skill identifiers", () => {
+test("CLI list prints all 13 compact skill identifiers", () => {
   const out = runCli(["list"]);
-  assert.match(out, /Available skills \(14\)/);
+  assert.match(out, /Available skills \(13\)/);
   for (const id of EXPECTED_SKILLS) {
     assert.match(out, new RegExp(`\\b${id}\\b`));
   }
@@ -106,7 +105,7 @@ test("CLI install copies a single skill, guards overwrite, and allows --force", 
   }
 });
 
-test("CLI install --all installs all 14 skills", () => {
+test("CLI install --all installs all 13 skills", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rdhgstwn-skills-all-"));
   try {
     runCli(["install", "--all", "--dir", tmp]);

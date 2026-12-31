@@ -11,7 +11,7 @@ description: >-
 Playbook manajemen produk dan eksekusi proyek dari ide mentah hingga serah-terima produksi agar proyek klien, startup, maupun sistem instansi **tepat sasaran, bebas *scope creep*, dan lulus uji sebelum live**.
 
 > **Batas Peran dengan Skill Lain (Nol Duplikasi):**
-> - **Arsitektur kode & stack teknis:** ikuti `web-stack`, `mobile-flutter`, `python-ops`, `web-3d`, `db-core`, atau `gis-spatial`.
+> - **Arsitektur kode & stack teknis:** ikuti `web-stack`, `python-ops`, `web-3d`, `db-core`, atau `gis-spatial`.
 > - **Strategi merek, layout, art direction, & UX detail:** ikuti `web-craft` dan `figcraft`.
 > - **Unit test kode & kebersihan modul:** ikuti global `tdd`, `test-value`, dan `verification-before-completion`.
 > - **Packaging Docker/Vercel & rollback teknis:** ikuti `deploy-ops`.
