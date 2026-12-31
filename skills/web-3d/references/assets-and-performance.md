@@ -24,7 +24,7 @@ Jangan pernah menaruh file `.obj`, `.fbx`, atau `.glb` mentah puluhan megabyte k
 
 ---
 
-## 3. Checklist QA Web 3D di Firefox (`playwright-cli`)
+## 3. Checklist QA Web 3D di Chrome (`playwright-cli` / Browser Subagent)
 
 1. Cek console browser (`playwright-cli console`): nol error WebGL/shader compilation, nol warning memory leak saat berpindah halaman bolak-balik.
 2. Uji 4 viewport (`390×844`, `768×1024`, `1440×900`, `1920×1080`): pastikan kanvas tidak memicu horizontal overflow (`scrollWidth - innerWidth === 0`) dan tombol/navigasi tetap bisa diklik (`pointer-events` tidak tertutup kanvas!).

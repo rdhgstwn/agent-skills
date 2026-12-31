@@ -91,7 +91,7 @@ Saat user menginginkan presentasi browser modern bergaya produk teknologi:
      .deck-hud { display: none !important; }
    }
    ```
-4. **Audit Visual Firefox per Slide:** Buka file `.html` di `playwright-cli --browser=firefox` pada resolusi `1600×900`, tekan `ArrowRight` melintasi slide `1..N`, dan pastikan `scrollHeight <= 900` serta nol elemen bertumpuk pada setiap slide.
+4. **Audit Visual Chrome per Slide:** Buka file `.html` di `playwright-cli` (Chromium/Chrome) pada resolusi `1600×900`, tekan `ArrowRight` melintasi slide `1..N`, dan pastikan `scrollHeight <= 900` serta nol elemen bertumpuk pada setiap slide.
 
 ---
 

@@ -60,7 +60,7 @@ Gunakan skrip bawaan `node scripts/generate-web-assets.mjs` untuk menghasilkan s
 ## 5. Canvas Design: Poster, Carousel Sosial (`1080×1350`) & Aset Visual Cetak
 
 Saat membuat materi visual statis pendukung brand (poster pengumuman batch, *carousel* edukasi Instagram/LinkedIn, kartu skor, atau spanduk rilis), jangan mengandalkan generator gambar AI raster yang hurufnya sering melenceng:
-- **Bangun di Kanvas HTML/SVG Terukur -> Ekspor via Firefox (`deviceScaleFactor: 2`):**
+- **Bangun di Kanvas HTML/SVG Terukur -> Ekspor via Chromium (`deviceScaleFactor: 2`):**
   - *Instagram / Threads Portrait Carousel:* `1080×1350` (`4:5`), margin aman tepi `72px`, nomor slide `01/05` di pojok atas, maksimal 1 judul + 4–6 poin/kartu ringkas per slide.
   - *Square Post / Pengumuman:* `1080×1080` (`1:1`), margin aman `64px`.
   - *Poster Cetak / Sertifikat / Lembar Resmi A4:* gunakan generator vektor murni (`pdf-lib` atau SVG-ke-PDF `300 DPI`) dengan path SVG logo brand asli 1:1.

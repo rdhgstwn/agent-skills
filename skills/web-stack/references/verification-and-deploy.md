@@ -18,9 +18,9 @@ Referensi khusus **Fase 5 (Peran QA / Testing)**. Jangan menyatakan fitur atau f
 
 ---
 
-## 2. Audit Live 4-Viewport Otomatis (Playwright Firefox)
+## 2. Audit Live 4-Viewport Otomatis (Playwright Chromium / Chrome)
 
-Gunakan **`playwright-firefox` MCP** (Mozilla Firefox) untuk inspeksi visual interaktif & screenshot, atau jalankan skrip bawaan [audit-4viewports.mjs](../scripts/audit-4viewports.mjs) (default `--browser=firefox`) ke aplikasi lokal/staging yang sedang berjalan:
+Gunakan **Antigravity Browser Subagent (Chrome)** atau `playwright-cli` untuk inspeksi visual interaktif & screenshot, atau jalankan skrip bawaan [audit-4viewports.mjs](../scripts/audit-4viewports.mjs) (default `--browser=chromium`) ke aplikasi lokal/staging yang sedang berjalan:
 
 ```bash
 # Audit halaman publik / Tier 1 (tanpa login)

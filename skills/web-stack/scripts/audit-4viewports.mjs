@@ -34,7 +34,7 @@ function parseArgs(argv) {
     routes: ['/'],
     storageState: null,
     screenshots: null,
-    browser: 'firefox',
+    browser: 'chromium',
     timeout: 20000,
     allow4xx: false,
   };
@@ -47,7 +47,7 @@ function parseArgs(argv) {
     else if (arg.startsWith('--timeout=')) opts.timeout = Number(arg.slice('--timeout='.length)) || 20000;
     else if (arg === '--allow-4xx') opts.allow4xx = true;
     else if (arg === '--help' || arg === '-h') {
-      console.log('Usage: node scripts/audit-4viewports.mjs --base-url=http://localhost:8000 --routes=/,/dashboard [--browser=firefox|chromium] [--storage-state=auth.json] [--screenshots=./tmp/shots]');
+      console.log('Usage: node scripts/audit-4viewports.mjs --base-url=http://localhost:8000 --routes=/,/dashboard [--browser=chromium|firefox] [--storage-state=auth.json] [--screenshots=./tmp/shots]');
       process.exit(0);
     }
   }
@@ -61,7 +61,7 @@ async function main() {
   try {
     playwright = await import('playwright');
   } catch {
-    console.error('Error: "playwright" package not found. Install it in your project with: npm i -D playwright && npx playwright install firefox');
+    console.error('Error: "playwright" package not found. Install it in your project with: npm i -D playwright && npx playwright install chromium');
     process.exit(2);
   }
 
@@ -69,7 +69,7 @@ async function main() {
     fs.mkdirSync(opts.screenshots, { recursive: true });
   }
 
-  const engine = playwright[opts.browser] || playwright.firefox;
+  const engine = playwright[opts.browser] || playwright.chromium;
   const browser = await engine.launch({ headless: true });
   const failures = [];
   let totalChecks = 0;

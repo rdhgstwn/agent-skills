@@ -64,7 +64,7 @@ SOP merancang antarmuka secara **visual dan live** di aplikasi **FigCraft** (mel
 ### 5. Hand-Off ke Frontend & Verifikasi Pasca-Build
 - Saat masuk **Fase 4 (Frontend)**, baca spesifikasi komponen sekali jalan memakai `design_context` dan ekspor ikon/ilustrasi lewat `export_assets` ke `design/assets/` (atau `public/`).
 - Jika proyek menggunakan pemetaan komponen kode (`figcraft.connect.json`), sinkronkan lewat `component_mappings` / `sync_mappings`.
-- Saat masuk **Fase 5 (QA)**, ambil screenshot halaman hasil build menggunakan **`playwright-firefox` MCP** (Mozilla Firefox, bukan Chrome) lalu bandingkan langsung terhadap frame FigCraft menggunakan **`compare_design`** untuk memastikan kesesuaian visual 1:1.
+- Saat masuk **Fase 5 (QA)**, ambil screenshot halaman hasil build menggunakan **Google Chrome (Browser Subagent / `playwright-cli`)** lalu bandingkan langsung terhadap frame FigCraft menggunakan **`compare_design`** untuk memastikan kesesuaian visual 1:1.
 
 ---
 

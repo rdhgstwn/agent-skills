@@ -33,4 +33,4 @@ src/
 1. **Zero-JS Default:** Navigasi, footer, card, tabel statis, dan layout grid ditulis sebagai `.astro` murni.
 2. **Hidrasi Terukur:** Jika menyematkan komponen interaktif (mis. filter katalog, form kalkulator, atau scene `web-3d`), gunakan `client:visible` (muat saat masuk viewport) atau `client:idle` — hindari `client:load` kecuali elemen di *above-the-fold*.
 3. **Optimasi Media Otomatis:** Gunakan `<Image />` / `astro:assets` (WebP/AVIF + dimensi eksplisit untuk `CLS < 0.1`).
-4. **Build & QA:** Wajib lolos `astro check` (TypeScript), `astro build` (nol broken link/schema error), dan uji 4 viewport Firefox lewat `playwright-cli --browser=firefox`.
+4. **Build & QA:** Wajib lolos `astro check` (TypeScript), `astro build` (nol broken link/schema error), dan uji 4 viewport Chrome lewat `playwright-cli`.

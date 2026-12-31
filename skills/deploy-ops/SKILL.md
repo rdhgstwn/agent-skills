@@ -13,7 +13,7 @@ SOP operasional rilis yang seragam, aman, dan dapat di-rollback untuk aplikasi w
 > **Batas Peran (Nol Duplikasi):**
 > - **Hardening aplikasi & server:** patuhi `app-security` (dan `security-audit` untuk audit pen-test).
 > - **Migrasi aman & backup database:** patuhi `db-core`.
-> - **Verifikasi 4-viewport UI Firefox:** gunakan `playwright-cli --browser=firefox` (`web-stack`).
+> - **Verifikasi 4-viewport UI Chrome:** gunakan `playwright-cli` (`--browser=chrome`) atau Antigravity Browser Subagent (`web-stack`).
 > - **Skill ini (`deploy-ops`)** khusus menangani **packaging (`Dockerfile`), konfigurasi environment, jalur deploy Managed vs VPS, migrasi rilis, smoke test, dan rollback**.
 
 ---
@@ -63,5 +63,5 @@ deploy/
 6. **Konfirmasi Pengguna:** Jangan pernah menjalankan deploy ke server production atau menghapus resource cloud tanpa konfirmasi eksplisit pengguna.
 7. **Localhost-First untuk Iterasi UI/UX (Tahan Commit, Push & Redeploy):**
    - Untuk perombakan murni **tampilan UI, palet warna, tata letak, animasi, ikon/avatar, atau microcopy** yang langsung dapat ditinjau di `localhost`, **JANGAN langsung menjalankan `git commit`, `git push`, membuka PR, atau memicu redeploy cloud (Vercel/Coolify)**. Biarkan pengguna meninjau hasil live di `localhost` terlebih dahulu agar tidak membuang waktu menunggu antrean deploy.
-   - Saat server `next dev` pengguna sedang aktif (mis. di `:3000`), **jangan** menjalankan `next build` pada direktori yang sama karena akan menimpa `.next/` dan memutus sesi dev aktif — verifikasi memakai `tsc --noEmit`, `eslint`, `vitest`, serta audit visual `playwright-cli --browser=firefox` langsung ke URL `localhost` tersebut.
+   - Saat server `next dev` pengguna sedang aktif (mis. di `:3000`), **jangan** menjalankan `next build` pada direktori yang sama karena akan menimpa `.next/` dan memutus sesi dev aktif — verifikasi memakai `tsc --noEmit`, `eslint`, `vitest`, serta audit visual Chrome (`playwright-cli` / Browser Subagent) langsung ke URL `localhost` tersebut.
    - Commit, push, dan deploy baru dijalankan setelah pengguna menyetujui hasil lokal atau bila perubahan menyangkut skema/data database cloud, variabel environment produksi, atau webhook/OAuth eksternal yang memang wajib diuji di URL produksi.

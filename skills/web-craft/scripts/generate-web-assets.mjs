@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Automated Web Identity & OpenGraph Asset Generator (Playwright Firefox)
+ * Automated Web Identity & OpenGraph Asset Generator (Playwright Chromium)
  *
  * From 1 master vector SVG logo + brand tokens, deterministically generates:
  *   - icon.svg              (clean vector favicon)
@@ -33,7 +33,7 @@ function parseArgs(argv) {
     accent: "#2F54EB",
     iconBg: "#FFFFFF",
     out: "./public",
-    browser: "firefox",
+    browser: "chromium",
   };
   for (const arg of argv) {
     if (arg === "--help" || arg === "-h") {
@@ -107,8 +107,8 @@ function wrapPngAsIco(pngBuffer, size = 32) {
   return Buffer.concat([header, entry, pngBuffer]);
 }
 
-/** Renders a rounded-tile RGBA PNG in Firefox via HTML5 Canvas (supports transparent corners without omitBackground) */
-async function renderIconPngInFirefox(page, svgMarkup, size, iconBg) {
+/** Renders a rounded-tile RGBA PNG in Chromium via HTML5 Canvas (supports transparent corners without omitBackground) */
+async function renderIconPngInBrowser(page, svgMarkup, size, iconBg) {
   const dataUrl = await page.evaluate(
     async ({ svg, sz, bg }) => {
       const canvas = document.createElement("canvas");
@@ -231,7 +231,7 @@ async function main() {
   fs.writeFileSync(path.join(outDir, "icon.svg"), svgMarkup + "\n");
 
   const playwright = await loadPlaywright();
-  const engine = playwright[opts.browser] || playwright.firefox;
+  const engine = playwright[opts.browser] || playwright.chromium;
   const browser = await engine.launch({ headless: true });
 
   try {
@@ -245,7 +245,7 @@ async function main() {
     const iconPage = await browser.newPage({ viewport: { width: 512, height: 512 } });
     await iconPage.setContent("<!doctype html><html><body></body></html>", { waitUntil: "load" });
     for (const t of iconTargets) {
-      const png = await renderIconPngInFirefox(iconPage, svgMarkup, t.size, opts.iconBg);
+      const png = await renderIconPngInBrowser(iconPage, svgMarkup, t.size, opts.iconBg);
 
       if (t.size === 32) {
         fs.writeFileSync(path.join(outDir, "favicon.ico"), wrapPngAsIco(png, 32));

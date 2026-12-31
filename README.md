@@ -20,7 +20,7 @@ Built and maintained by **[Ridho Gustiawan](https://rdhgstwn.my.id)** (`@rdhgstw
 | :--- | :--- | :--- | :--- |
 | **Product & Growth** | **[product-ops](./skills/product-ops/SKILL.md)** | Startup product discovery, Design Sprint validation, MVP scoping (*MoSCoW*), *vertical-slice* milestones, *scope creep* Change Request control, design-to-dev handoff, & end-to-end QA/UAT launch matrix | — |
 | **Product & Growth** | **[growth-seo](./skills/growth-seo/SKILL.md)** | Technical SEO audit, **AI Search / GEO (`llms.txt`, Entity JSON-LD for ChatGPT/Gemini/Perplexity)**, database-driven Programmatic SEO (`pSEO`), ethical conversion psychology, pricing/paywall strategy, & A/B experimentation | `audit-seo-geo.mjs` |
-| **Web & 3D** | **[web-stack](./skills/web-stack/SKILL.md)** | Architecture & delivery workflow for **Next.js** (TS + Drizzle), **Laravel** (Inertia + Vue 3), and **Astro** (fast static content), plus 4-viewport Firefox QA (`playwright-cli`) | `audit-4viewports.mjs` |
+| **Web & 3D** | **[web-stack](./skills/web-stack/SKILL.md)** | Architecture & delivery workflow for **Next.js** (TS + Drizzle), **Laravel** (Inertia + Vue 3), and **Astro** (fast static content), plus 4-viewport Chrome QA (`playwright-cli`) | `audit-4viewports.mjs` |
 | **Web & 3D** | **[web-craft](./skills/web-craft/SKILL.md)** | 6 web layout architectures, 8 cross-industry non-neon art directions, brand strategy/rebranding, responsive logo-to-web systems, 8pt/12-col tokens, anti-default `shadcn/ui`, canvas posters/carousels, hero CRO, UX flows/states, **AI product UX**, & Core Web Vitals | `generate-web-assets.mjs` |
 | **Web & 3D** | **[web-3d](./skills/web-3d/SKILL.md)** | Interactive browser 3D with **Three.js + React Three Fiber**, `GLB/Draco/KTX2` asset budgets, `GSAP`/scroll choreography, 3D GIS (`MapLibre/Deck.gl/CesiumJS`), & 2D mobile fallbacks | — |
 | **Design** | **[figcraft](./skills/figcraft/SKILL.md)** | Live visual UI/UX canvas workflow with FigCraft MCP/CLI, `design/` organization, PNG self-checks, token handoff, & `compare_design` QA | — |
@@ -82,5 +82,5 @@ ln -s ~/.agent-skills/skills/web-stack .agents/skills/web-stack
 
 1. **Compact, Zero-Overlap Boundaries:** Every discipline (Product/PM/QA, Growth/SEO/GEO, Stack, Craft/Brand/AI UX, 3D, Canvas, Mobile, GIS, Python, Database, Security, Deploy, Docs, Copy) has exactly one owner skill.
 2. **Progressive Disclosure First:** Each `SKILL.md` stays compact (~40–120 lines) and routes strictly on-demand to focused `references/*.md` files.
-3. **Deterministic Scripts Over Prose:** Static checks, GeoPackage audits, Excel formula audits, BibTeX checks, 4-viewport Firefox audits, SEO/GEO checks, web icon/OG generation, and security posture checks run as real CLI commands.
+3. **Deterministic Scripts Over Prose:** Static checks, GeoPackage audits, Excel formula audits, BibTeX checks, 4-viewport Chrome audits, SEO/GEO checks, web icon/OG generation, and security posture checks run as real CLI commands.
 4. **Cross-Agent Standard:** Uses the standard `skills/<skill-id>/SKILL.md` structure compatible with `npx skills`, Antigravity, Claude Code, Cursor, Codex, and Gemini CLI.

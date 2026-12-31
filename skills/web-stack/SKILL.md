@@ -4,7 +4,7 @@ description: >-
   Full-stack and static web architecture playbook ("Design First, Code Once") for Next.js
   (TS + Drizzle + Postgres), Laravel + Inertia + Vue 3 (TS + Postgres), and Astro (fast static
   content/marketing). Covers Tier 1 (landing/docs) and Tier 2 (multi-tenant SaaS/LMS/ERP),
-  4-device responsive UI, vertical-slice delivery, and 4-viewport Firefox QA via playwright-cli.
+  4-device responsive UI, vertical-slice delivery, and 4-viewport Chrome QA via playwright-cli / Browser Subagent.
 ---
 
 # Web Stack — Next.js, Laravel & Astro
@@ -17,7 +17,7 @@ Playbook inti arsitektur web untuk mencegah siklus tambal-sulam (*fix-fix-fix*).
 > - **Database & PostGIS:** serahkan desain skema, indeks, migrasi aman, dan tuning ke `db-core`.
 > - **Keamanan Aplikasi:** terapkan proteksi OWASP, Auth/RBAC, multi-tenant, & UU PDP lewat `app-security` (audit mendalam via `security-audit`).
 > - **Arsitektur & Kualitas Kode:** kombinasikan dengan `domain-modeling`, `codebase-design`, `tdd`, `test-value`, `systematic-debugging`, `simplify-codebase`, dan `verification-before-completion`.
-> - **Browser QA & Deploy:** uji 4 viewport Firefox lewat `playwright-cli`; rilis produksi lewat `deploy-ops`.
+> - **Browser QA & Deploy:** uji 4 viewport Chrome lewat `playwright-cli` / Browser Subagent; rilis produksi lewat `deploy-ops`.
 
 ---
 
@@ -33,7 +33,7 @@ Baca **hanya** referensi yang dibutuhkan pada fase aktif untuk menghemat token:
 | Golden Stack A: **Next.js (App Router + TS) + Tailwind + Drizzle + Postgres + Zod + Better Auth + Vitest** | [stack-nextjs-ts.md](./references/stack-nextjs-ts.md) |
 | Golden Stack B: **Laravel (Modular Monolith) + Inertia + Vue 3 (TS) + Tailwind + Pest + Larastan** | [stack-laravel-vue.md](./references/stack-laravel-vue.md) |
 | Jalur Statis Cepat: **Astro + Tailwind + MDX + Partial Hydration** (landing, blog, docs Lighthouse ~100) | [stack-astro-static.md](./references/stack-astro-static.md) |
-| Checklist *Vertical Slice* DoD & Audit Live 4-Viewport (`playwright-cli --browser=firefox`) | [verification-and-deploy.md](./references/verification-and-deploy.md) |
+| Checklist *Vertical Slice* DoD & Audit Live 4-Viewport (`playwright-cli` Chrome) | [verification-and-deploy.md](./references/verification-and-deploy.md) |
 | Skrip otomatis audit horizontal overflow & error di 4 viewport | [audit-4viewports.mjs](./scripts/audit-4viewports.mjs) |
 
 ---
